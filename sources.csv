@@ -1,0 +1,81 @@
+country,language,kind,name,interval,url
+GB,en,Public,BBC News,1200,https://feeds.bbci.co.uk/news/world/rss.xml
+JP,en,Commercial,The Japan Times,1800,https://www.japantimes.co.jp/feed/
+FR,en,Public,France 24,1200,https://www.france24.com/en/rss
+BR,pt,Government,Agência Brasil,1800,https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml
+AM,en,Government,Armenpress,1800,https://armenpress.am/en/rss/news
+US,en,Commercial,The New York Times,1200,https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml
+AU,en,Public,ABC News,1200,https://www.abc.net.au/news/feed/51120/rss.xml
+DE,en,Public,DW,1800,https://rss.dw.com/rdf/rss-en-all
+IN,en,Commercial,The Hindu,1800,https://www.thehindu.com/news/national/feeder/default.rss
+ZA,en,Independent,Daily Maverick,1800,https://www.dailymaverick.co.za/feed/
+CA,en,Public,CBC News,1200,https://www.cbc.ca/webfeed/rss/rss-topstories
+QA,en,Public,Al Jazeera,1200,https://www.aljazeera.com/xml/rss/all.xml
+SG,en,Commercial,CNA,1800,https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml
+ES,es,Commercial,El País,1800,https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada
+KR,en,Commercial,The Korea Herald,1800,https://www.koreaherald.com/rss/020000000000.xml
+NZ,en,Public,RNZ,1800,https://www.rnz.co.nz/rss/national.xml
+NG,en,Commercial,Punch,1800,https://punchng.com/feed/
+KE,en,Commercial,Capital News,1800,https://www.capitalfm.co.ke/news/feed/
+EG,en,Independent,Egyptian Streets,2700,https://egyptianstreets.com/feed/
+AR,es,Commercial,Clarín,1800,https://www.clarin.com/rss/lo-ultimo/
+MX,en,Commercial,Mexico News Daily,1800,https://mexiconewsdaily.com/feed/
+CO,es,Commercial,El Espectador,1800,https://www.elespectador.com/arc/outboundfeeds/rss/
+CL,es,Commercial,BioBioChile,1800,https://www.biobiochile.cl/lista/rss/portada.xml
+PE,es,Commercial,El Comercio,1800,https://elcomercio.pe/arc/outboundfeeds/rss/
+PT,pt,Commercial,Observador,1800,https://observador.pt/feed/
+IT,it,Independent,ANSA,1800,https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml
+NL,nl,Public,NOS,1800,https://feeds.nos.nl/nosnieuwsalgemeen
+SE,en,Public,Radio Sweden,2700,https://api.sr.se/api/rss/program/2054
+FI,en,Public,Yle,1800,https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_NEWS
+NO,no,Public,NRK,1800,https://www.nrk.no/toppsaker.rss
+IE,en,Public,RTÉ,1800,https://www.rte.ie/feeds/rss/?index=/news/
+CH,en,Public,SWI swissinfo.ch,1800,https://www.swissinfo.ch/eng/rss
+AT,de,Public,ORF,1800,https://rss.orf.at/news.xml
+BE,en,Commercial,The Brussels Times,1800,https://www.brusselstimes.com/feed
+PL,en,Independent,Notes from Poland,2700,https://notesfrompoland.com/feed/
+GR,en,Commercial,Ekathimerini,1800,https://www.ekathimerini.com/feed/
+UA,en,Independent,The Kyiv Independent,1800,https://kyivindependent.com/feed/
+TR,en,Government,Anadolu Agency,1800,https://www.aa.com.tr/en/rss/default?cat=guncel
+IL,en,Commercial,The Times of Israel,1800,https://www.timesofisrael.com/feed/
+PK,en,Commercial,Dawn,1800,https://www.dawn.com/feeds/home
+BD,en,Commercial,The Daily Star,1800,https://www.thedailystar.net/frontpage/rss.xml
+NP,en,Commercial,The Kathmandu Post,1800,https://kathmandupost.com/rss
+LK,en,Commercial,EconomyNext,1800,https://economynext.com/feed/
+PH,en,Independent,Rappler,1800,https://www.rappler.com/feed/
+VN,en,Commercial,VnExpress,1800,https://e.vnexpress.net/rss/news.rss
+TH,en,Commercial,Bangkok Post,1800,https://www.bangkokpost.com/rss/data/topstories.xml
+ID,en,Government,Antara,1800,https://en.antaranews.com/rss/news.xml
+MY,en,Commercial,Malay Mail,1800,https://www.malaymail.com/feed/rss/malaysia
+TW,en,Public,Focus Taiwan,1800,https://focustaiwan.tw/rss/aall.xml
+HK,en,Independent,Hong Kong Free Press,1800,https://hongkongfp.com/feed/
+CN,en,Government,China Daily,1800,https://www.chinadaily.com.cn/rss/china_rss.xml
+SA,en,Commercial,Arab News,1800,https://www.arabnews.com/rss.xml
+AE,en,Commercial,Khaleej Times,1800,https://www.khaleejtimes.com/api/v1/collections/home.rss
+MA,en,Commercial,Morocco World News,1800,https://www.moroccoworldnews.com/feed
+GH,en,Commercial,MyJoyOnline,1800,https://www.myjoyonline.com/feed/
+ET,en,Independent,Addis Standard,1800,https://addisstandard.com/feed/
+UG,en,Independent,The Independent Uganda,1800,https://www.independent.co.ug/feed/
+ZW,en,Government,The Herald,1800,https://www.herald.co.zw/feed/
+TZ,en,Commercial,The Citizen,1800,https://www.thecitizen.co.tz/tanzania/rss
+JM,en,Commercial,Jamaica Observer,1800,https://www.jamaicaobserver.com/feed/
+IS,en,Public,RÚV,1800,https://www.ruv.is/rss/english
+CZ,en,Public,Radio Prague International,1800,https://english.radio.cz/feed
+RO,en,Commercial,Romania Insider,1800,https://www.romania-insider.com/feed
+GE,en,Independent,Civil Georgia,1800,https://civil.ge/feed
+AZ,en,Commercial,Trend,1800,https://en.trend.az/feeds/index.rss
+KZ,en,Commercial,The Astana Times,1800,https://astanatimes.com/feed/
+AM,en,Independent,Hetq,1800,https://hetq.am/en/rss
+JP,ja,Public,NHK,1800,https://www3.nhk.or.jp/rss/news/cat0.xml
+JP,en,Commercial,Japan Today,1800,https://japantoday.com/feed
+BR,pt,Commercial,G1,1800,https://g1.globo.com/rss/g1/
+BR,en,Government,Agência Brasil English,1800,https://agenciabrasil.ebc.com.br/en/rss/ultimasnoticias/feed.xml
+US,en,Independent,NPR,1200,https://feeds.npr.org/1001/rss.xml
+US,en,Commercial,The Verge,1800,https://www.theverge.com/rss/index.xml
+US,en,Government,NASA,2700,https://www.nasa.gov/feed/
+FR,fr,Commercial,Le Monde,1200,https://www.lemonde.fr/rss/une.xml
+GB,en,Independent,The Guardian,1200,https://www.theguardian.com/international/rss
+GB,en,Public,BBC Sport,1800,https://feeds.bbci.co.uk/sport/rss.xml
+DE,de,Public,Tagesschau,1800,https://www.tagesschau.de/xml/rss2/
+IN,en,Commercial,The Indian Express,1800,https://indianexpress.com/feed/
+AU,en,Independent,The Conversation,1800,https://theconversation.com/au/articles.atom

@@ -1,0 +1,52 @@
+x-app: &app
+  image: notibond:local
+  build: .
+  environment:
+    DATABASE_URL: postgresql+psycopg://reader:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/notibond
+    SECURE_COOKIE: ${SECURE_COOKIE:-0}
+    COLLECTOR_AGENT: ${COLLECTOR_AGENT:-Notibond/1.0}
+    CONCURRENCY: ${CONCURRENCY:-6}
+    RETENTION_DAYS: ${RETENTION_DAYS:-90}
+    TRANSLATE_URL: ${TRANSLATE_URL:-}
+    TRANSLATE_KEY: ${TRANSLATE_KEY:-}
+  volumes:
+    - cache:/app/data
+  restart: unless-stopped
+  depends_on:
+    postgres:
+      condition: service_healthy
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: notibond
+      POSTGRES_USER: reader
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reader -d notibond"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  api:
+    <<: *app
+    ports: ["127.0.0.1:3000:3000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://127.0.0.1:3000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  collector:
+    <<: *app
+    command: python -m server.worker
+  thumbnails:
+    <<: *app
+    command: python -m server.media
+  discovery:
+    <<: *app
+    command: python -m server.discovery
+volumes:
+  db:
+  cache:

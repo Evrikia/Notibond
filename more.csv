@@ -1,0 +1,63 @@
+country,language,kind,name,interval,url
+JP,en,Commercial,The Mainichi,1800,https://mainichi.jp/english/rss/etc/english_latest.rss
+JP,ja,Commercial,Asahi Shimbun,1800,https://www.asahi.com/rss/asahi/newsheadlines.rdf
+JP,ja,Public,NHK News,1800,https://news.web.nhk/newsweb/rss/cat0.xml
+JP,en,Independent,Nippon.com,1800,https://www.nippon.com/en/rss/
+CA,en,Commercial,Global News,1800,https://globalnews.ca/feed/
+ZA,en,Commercial,Mail & Guardian,1800,https://mg.co.za/feed/
+ZA,en,Commercial,News24,1800,https://feeds.news24.com/articles/news24/TopStories/rss
+NL,en,Independent,DutchNews,1800,https://www.dutchnews.nl/feed/
+ES,es,Public,RTVE,1800,https://www.rtve.es/api/noticias.rss
+IE,en,Commercial,The Irish Times,1800,https://www.irishtimes.com/arc/outboundfeeds/rss/
+KR,en,Commercial,The Korea Times,1800,https://www.koreatimes.co.kr/www/rss/nation.xml
+HK,en,Commercial,South China Morning Post China,1800,https://www.scmp.com/rss/4/feed
+IL,en,Commercial,The Jerusalem Post,1800,https://www.jpost.com/rss/rssfeedsheadlines.aspx
+LB,en,Commercial,Naharnet,1800,https://www.naharnet.com/stories/en/rss
+JO,en,Commercial,The Jordan Times,1800,https://jordantimes.com/rss.xml
+KW,en,Commercial,Kuwait Times,1800,https://kuwaittimes.com/rssFeed/1
+BH,en,Government,Bahrain News Agency,1800,https://www.bna.bh/en/rss.aspx
+AF,en,Independent,TOLOnews,1800,https://tolonews.com/rss.xml
+UZ,en,Commercial,Gazeta.uz,1800,https://www.gazeta.uz/en/rss/
+KH,en,Commercial,Khmer Times,1800,https://www.khmertimeskh.com/feed/
+MM,en,Independent,The Irrawaddy,1800,https://www.irrawaddy.com/feed
+FJ,en,Commercial,Fiji Times,1800,https://www.fijitimes.com.fj/feed/
+PG,en,Commercial,Post-Courier,1800,https://www.postcourier.com.pg/feed/
+WS,en,Commercial,Samoa Observer,1800,https://www.samoaobserver.ws/rss
+MT,en,Commercial,MaltaToday,1800,https://www.maltatoday.com.mt/rss
+CY,en,Commercial,Cyprus Mail,1800,https://cyprus-mail.com/feed/
+HU,en,Independent,Daily News Hungary,1800,https://dailynewshungary.com/feed/
+HR,en,Commercial,Croatia Week,1800,https://www.croatiaweek.com/feed/
+BG,en,Commercial,The Sofia Globe,1800,https://sofiaglobe.com/feed/
+RS,en,Independent,Balkan Insight,1800,https://balkaninsight.com/feed/
+EE,en,Public,ERR,1800,https://news.err.ee/rss
+LT,en,Public,LRT,1800,https://www.lrt.lt/en/news-in-english?rss
+LV,en,Public,LSM,1800,https://eng.lsm.lv/rss/
+LU,en,Commercial,RTL Today,1800,https://today.rtl.lu/rss/news
+SI,en,Government,Slovenian Press Agency,1800,https://english.sta.si/rss
+AL,en,Commercial,Tirana Times,1800,https://www.tiranatimes.com/?feed=rss2
+RW,en,Commercial,The New Times,1800,https://www.newtimes.co.rw/rss
+NA,en,Independent,The Namibian,1800,https://www.namibian.com.na/feed/
+ZM,en,Independent,Lusaka Times,1800,https://www.lusakatimes.com/feed/
+MW,en,Commercial,Nyasa Times,1800,https://www.nyasatimes.com/feed/
+SN,fr,Government,APS,1800,https://aps.sn/feed/
+GN,fr,Commercial,Guinée News,1800,https://guineenews.org/feed/
+CM,fr,Commercial,Actu Cameroun,1800,https://actucameroun.com/feed/
+DZ,fr,Commercial,TSA Algérie,1800,https://www.tsa-algerie.com/feed/
+SD,en,Independent,Sudan Tribune,1800,https://sudantribune.com/feed/
+SO,en,Commercial,Garowe Online,1800,https://www.garoweonline.com/en/rss
+UG,en,Independent,Nile Post,1800,https://nilepost.co.ug/feed
+TZ,en,Government,Daily News Tanzania,1800,https://dailynews.co.tz/feed/
+PR,es,Independent,Centro de Periodismo Investigativo,1800,https://periodismoinvestigativo.com/feed/
+CR,en,Independent,The Tico Times,1800,https://ticotimes.net/feed
+GT,es,Commercial,Prensa Libre,1800,https://www.prensalibre.com/feed/
+GY,en,Commercial,Stabroek News,1800,https://www.stabroeknews.com/feed/
+TT,en,Commercial,Newsday,1800,https://newsday.co.tt/feed/
+BB,en,Commercial,Barbados Today,1800,https://barbadostoday.bb/feed/
+BS,en,Commercial,Eyewitness News,1800,https://ewnews.com/feed/
+EC,es,Commercial,El Universo,1800,https://www.eluniverso.com/arc/outboundfeeds/rss/
+UY,en,Independent,MercoPress,1800,https://en.mercopress.com/rss
+CL,es,Commercial,La Tercera,1800,https://www.latercera.com/arc/outboundfeeds/rss/
+US,en,Independent,PBS NewsHour,1800,https://www.pbs.org/newshour/feeds/rss/headlines
+US,en,Independent,Science News,1800,https://www.sciencenews.org/feed
+US,en,Commercial,TechCrunch,1800,https://techcrunch.com/feed/
+US,en,Commercial,CNBC,1800,https://www.cnbc.com/id/100003114/device/rss/rss.html

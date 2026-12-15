@@ -1,0 +1,143 @@
+country,publisher,type,endpoint,active,last_success_utc,last_publication_utc,articles,status
+AE,Khaleej Times,Commercial,https://www.khaleejtimes.com/api/v1/collections/home.rss,False,,,0,ValueError HTTP 403
+AF,TOLOnews,Independent,https://tolonews.com/rss.xml,True,2026-12-15T12:42:25+00:00,2026-12-14T00:47:42+00:00,30,active
+AL,Tirana Times,Commercial,https://www.tiranatimes.com/?feed=rss2,False,,,0,ValueError Robots HTTP 503
+AM,Armenpress,Government,https://armenpress.am/en/rss/news,False,,,0,ValueError HTTP 404
+AM,Hetq,Independent,https://hetq.am/en/rss,True,2026-12-15T12:40:46+00:00,2026-12-15T12:08:59+00:00,100,active
+AR,Clarín,Commercial,https://www.clarin.com/rss/lo-ultimo/,True,2026-12-15T12:40:28+00:00,2026-12-15T11:11:06+00:00,10,active
+AT,ORF,Public,https://rss.orf.at/news.xml,True,2026-12-15T12:40:37+00:00,2026-12-15T12:32:17+00:00,27,active
+AU,ABC News,Public,https://www.abc.net.au/news/feed/51120/rss.xml,True,2026-12-15T12:40:26+00:00,2026-12-15T12:29:18+00:00,25,active
+AU,The Conversation,Independent,https://theconversation.com/au/articles.atom,True,2026-12-15T12:40:51+00:00,2026-12-15T03:06:38+00:00,50,active
+AZ,Trend,Commercial,https://en.trend.az/feeds/index.rss,True,2026-12-15T12:40:51+00:00,2026-12-15T12:25:32+00:00,25,active
+BB,Barbados Today,Commercial,https://barbadostoday.bb/feed/,True,2026-12-15T12:42:36+00:00,2026-12-15T12:30:39+00:00,10,active
+BD,The Daily Star,Commercial,https://www.thedailystar.net/frontpage/rss.xml,False,2026-12-15T12:40:38+00:00,,0,No recent items with valid dates
+BE,The Brussels Times,Commercial,https://www.brusselstimes.com/feed,False,,,0,ValueError No recognizable items
+BG,The Sofia Globe,Commercial,https://sofiaglobe.com/feed/,False,,,0,ValueError Requires a public HTTPS URL on port 443
+BH,Bahrain News Agency,Government,https://www.bna.bh/en/rss.aspx,False,,,0,ValueError Robots HTTP 403
+BR,Agência Brasil,Government,https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml,True,2026-12-15T12:40:28+00:00,2026-12-15T12:03:00+00:00,10,active
+BR,G1,Commercial,https://g1.globo.com/rss/g1/,False,,,0,gaierror [Errno -2] Name or service not known
+BR,Agência Brasil English,Government,https://agenciabrasil.ebc.com.br/en/rss/ultimasnoticias/feed.xml,True,2026-12-15T12:40:47+00:00,2026-12-14T17:07:00+00:00,10,active
+BS,Eyewitness News,Commercial,https://ewnews.com/feed/,False,,,0,ValueError Robots HTTP 403
+CA,CBC News,Public,https://www.cbc.ca/webfeed/rss/rss-topstories,False,,,0,ProxyError 403 Forbidden
+CA,Global News,Commercial,https://globalnews.ca/feed/,True,2026-12-15T12:42:21+00:00,2026-12-15T12:33:02+00:00,10,active
+CH,SWI swissinfo.ch,Public,https://www.swissinfo.ch/eng/rss,False,,,0,ValueError HTTP 410
+CL,BioBioChile,Commercial,https://www.biobiochile.cl/lista/rss/portada.xml,False,,,0,ValueError HTTP 404
+CL,La Tercera,Commercial,https://www.latercera.com/arc/outboundfeeds/rss/,False,,,0,ValueError HTTP 404
+CM,Actu Cameroun,Commercial,https://actucameroun.com/feed/,True,2026-12-15T12:42:32+00:00,2026-12-15T12:47:16+00:00,17,active
+CN,China Daily,Government,https://www.chinadaily.com.cn/rss/china_rss.xml,False,,,0,gaierror [Errno -2] Name or service not known
+CO,El Espectador,Commercial,https://www.elespectador.com/arc/outboundfeeds/rss/,False,,,0,ValueError No recognizable items
+CR,The Tico Times,Independent,https://ticotimes.net/feed,True,2026-12-15T12:42:36+00:00,2026-12-15T01:00:00+00:00,10,active
+CY,Cyprus Mail,Commercial,https://cyprus-mail.com/feed/,True,2026-12-15T12:42:28+00:00,2026-12-15T12:23:43+00:00,20,active
+CZ,Radio Prague International,Public,https://english.radio.cz/feed,False,,,0,ValueError HTTP 404
+DE,DW,Public,https://rss.dw.com/rdf/rss-en-all,True,2026-12-15T12:40:32+00:00,2026-12-15T11:09:00+00:00,141,active
+DE,Tagesschau,Public,https://www.tagesschau.de/xml/rss2/,True,2026-12-15T12:40:54+00:00,2026-12-15T12:07:43+00:00,40,active
+DZ,TSA Algérie,Commercial,https://www.tsa-algerie.com/feed/,True,2026-12-15T12:42:33+00:00,2026-12-15T11:18:23+00:00,10,active
+EC,El Universo,Commercial,https://www.eluniverso.com/arc/outboundfeeds/rss/,False,,,0,ValueError Restricted by robots.txt
+EE,ERR,Public,https://news.err.ee/rss,True,2026-12-15T12:42:30+00:00,2026-12-15T12:17:00+00:00,50,active
+EG,Egyptian Streets,Independent,https://egyptianstreets.com/feed/,True,2026-12-15T12:40:29+00:00,2026-12-15T12:04:23+00:00,9,active
+ES,El País,Commercial,https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada,False,,,0,ValueError Robots HTTP 403
+ES,RTVE,Public,https://www.rtve.es/api/noticias.rss,False,,,0,ValueError No recognizable items
+ET,Addis Standard,Independent,https://addisstandard.com/feed/,False,,,0,ValueError Robots HTTP 403
+FI,Yle,Public,https://feeds.yle.fi/uutiset/v1/recent.rss?publisherIds=YLE_NEWS,True,2026-12-15T12:40:33+00:00,2026-12-15T10:34:36+00:00,20,active
+FJ,Fiji Times,Commercial,https://www.fijitimes.com.fj/feed/,False,,,0,ValueError No recognizable items
+FR,France 24,Public,https://www.france24.com/en/rss,True,2026-12-15T12:40:25+00:00,2026-12-15T12:26:31+00:00,22,active
+FR,Le Monde,Commercial,https://www.lemonde.fr/rss/une.xml,True,2026-12-15T12:40:48+00:00,2026-12-15T12:22:26+00:00,16,active
+GB,BBC News,Public,https://feeds.bbci.co.uk/news/world/rss.xml,True,2026-12-15T12:40:25+00:00,2026-12-15T12:17:43+00:00,25,active
+GB,The Guardian,Independent,https://www.theguardian.com/international/rss,True,2026-12-15T12:40:49+00:00,2026-12-15T12:36:23+00:00,107,active
+GB,BBC Sport,Public,https://feeds.bbci.co.uk/sport/rss.xml,True,2026-12-15T12:40:48+00:00,2026-12-15T12:29:24+00:00,56,active
+GE,Civil Georgia,Independent,https://civil.ge/feed,False,,,0,ValueError Restricted by robots.txt
+GH,MyJoyOnline,Commercial,https://www.myjoyonline.com/feed/,True,2026-12-15T12:40:41+00:00,2026-12-15T12:37:26+00:00,50,active
+GN,Guinée News,Commercial,https://guineenews.org/feed/,True,2026-12-15T12:42:33+00:00,2026-12-15T12:03:38+00:00,31,active
+GR,Ekathimerini,Commercial,https://www.ekathimerini.com/feed/,False,,,0,ValueError Robots HTTP 403
+GT,Prensa Libre,Commercial,https://www.prensalibre.com/feed/,False,,,0,ValueError Resource exceeds byte limit
+GY,Stabroek News,Commercial,https://www.stabroeknews.com/feed/,False,,,0,ValueError HTTP 404
+HK,Hong Kong Free Press,Independent,https://hongkongfp.com/feed/,True,2026-12-15T12:40:39+00:00,2026-12-15T09:57:39+00:00,30,active
+HK,South China Morning Post China,Commercial,https://www.scmp.com/rss/4/feed,False,,,0,ValueError Robots HTTP 403
+HR,Croatia Week,Commercial,https://www.croatiaweek.com/feed/,True,2026-12-15T12:42:27+00:00,2026-12-15T12:04:03+00:00,10,active
+HU,Daily News Hungary,Independent,https://dailynewshungary.com/feed/,True,2026-12-15T12:42:27+00:00,2026-12-15T12:34:00+00:00,20,active
+ID,Antara,Government,https://en.antaranews.com/rss/news.xml,True,2026-12-15T12:40:39+00:00,2026-12-15T12:32:09+00:00,50,active
+IE,RTÉ,Public,https://www.rte.ie/feeds/rss/?index=/news/,False,,,0,ValueError HTTP 403
+IE,The Irish Times,Commercial,https://www.irishtimes.com/arc/outboundfeeds/rss/,True,2026-12-15T12:42:23+00:00,2026-12-15T12:00:00+00:00,100,active
+IL,The Times of Israel,Commercial,https://www.timesofisrael.com/feed/,False,,,0,ValueError Restricted by robots.txt
+IL,The Jerusalem Post,Commercial,https://www.jpost.com/rss/rssfeedsheadlines.aspx,False,2026-12-15T12:42:22+00:00,,0,No recent items with valid dates
+IN,The Hindu,Commercial,https://www.thehindu.com/news/national/feeder/default.rss,True,2026-12-15T12:40:26+00:00,2026-12-15T12:30:24+00:00,60,active
+IN,The Indian Express,Commercial,https://indianexpress.com/feed/,True,2026-12-15T12:40:49+00:00,2026-12-15T12:37:48+00:00,200,active
+IS,RÚV,Public,https://www.ruv.is/rss/english,True,2026-12-15T12:40:43+00:00,2026-12-15T06:55:24+00:00,40,active
+IT,ANSA,Independent,https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml,True,2026-12-15T12:40:33+00:00,2026-12-15T12:34:52+00:00,10,active
+JM,Jamaica Observer,Commercial,https://www.jamaicaobserver.com/feed/,True,2026-12-15T12:40:45+00:00,2026-12-15T05:20:00+00:00,31,active
+JO,The Jordan Times,Commercial,https://jordantimes.com/rss.xml,False,,,0,ValueError Robots HTTP 403
+JP,The Japan Times,Commercial,https://www.japantimes.co.jp/feed/,False,,,0,ValueError Robots HTTP 403
+JP,NHK,Public,https://www3.nhk.or.jp/rss/news/cat0.xml,False,2026-12-15T12:40:47+00:00,,0,No recent items with valid dates
+JP,Japan Today,Commercial,https://japantoday.com/feed,False,,,0,ValueError Robots HTTP 403
+JP,The Mainichi,Commercial,https://mainichi.jp/english/rss/etc/english_latest.rss,True,2026-12-15T12:42:17+00:00,2026-12-15T09:20:41+00:00,20,active
+JP,Asahi Shimbun,Commercial,https://www.asahi.com/rss/asahi/newsheadlines.rdf,True,2026-12-15T12:42:18+00:00,2026-12-15T12:30:00+00:00,39,active
+JP,NHK News,Public,https://news.web.nhk/newsweb/rss/cat0.xml,False,,,0,ValueError HTTP 401
+JP,Nippon.com,Independent,https://www.nippon.com/en/rss/,False,,,0,ValueError HTTP 404
+KE,Capital News,Commercial,https://www.capitalfm.co.ke/news/feed/,True,2026-12-15T12:40:33+00:00,2026-12-15T12:23:55+00:00,10,active
+KH,Khmer Times,Commercial,https://www.khmertimeskh.com/feed/,False,,,0,ValueError Robots HTTP 403
+KR,The Korea Herald,Commercial,https://www.koreaherald.com/rss/020000000000.xml,False,,,0,ValueError No recognizable items
+KR,The Korea Times,Commercial,https://www.koreatimes.co.kr/www/rss/nation.xml,False,,,0,ValueError Robots HTTP 204
+KW,Kuwait Times,Commercial,https://kuwaittimes.com/rssFeed/1,False,2026-12-15T12:42:25+00:00,,0,No recent items with valid dates
+KZ,The Astana Times,Commercial,https://astanatimes.com/feed/,True,2026-12-15T12:40:46+00:00,2026-12-15T12:35:55+00:00,10,active
+LB,Naharnet,Commercial,https://www.naharnet.com/stories/en/rss,False,,,0,ValueError No recognizable items
+LK,EconomyNext,Commercial,https://economynext.com/feed/,True,2026-12-15T12:40:37+00:00,2026-12-15T06:47:26+00:00,20,active
+LT,LRT,Public,https://www.lrt.lt/en/news-in-english?rss,True,2026-12-15T12:42:30+00:00,2026-12-15T11:07:00+00:00,100,active
+LU,RTL Today,Commercial,https://today.rtl.lu/rss/news,True,2026-12-15T12:42:29+00:00,2026-12-15T12:31:15+00:00,28,active
+LV,LSM,Public,https://eng.lsm.lv/rss/,True,2026-12-15T12:42:30+00:00,2026-12-15T12:40:04+00:00,50,active
+MA,Morocco World News,Commercial,https://www.moroccoworldnews.com/feed,True,2026-12-15T12:40:45+00:00,2026-12-15T12:18:55+00:00,10,active
+MM,The Irrawaddy,Independent,https://www.irrawaddy.com/feed,True,2026-12-15T12:42:25+00:00,2026-12-15T11:42:15+00:00,10,active
+MT,MaltaToday,Commercial,https://www.maltatoday.com.mt/rss,False,,,0,ValueError HTTP 404
+MW,Nyasa Times,Commercial,https://www.nyasatimes.com/feed/,True,2026-12-15T12:42:31+00:00,2026-12-15T06:03:50+00:00,10,active
+MX,Mexico News Daily,Commercial,https://mexiconewsdaily.com/feed/,True,2026-12-15T12:40:29+00:00,2026-12-14T22:40:03+00:00,10,active
+MY,Malay Mail,Commercial,https://www.malaymail.com/feed/rss/malaysia,True,2026-12-15T12:40:38+00:00,2026-12-15T11:57:00+00:00,50,active
+NA,The Namibian,Independent,https://www.namibian.com.na/feed/,False,,,0,ValueError Restricted by robots.txt
+NG,Punch,Commercial,https://punchng.com/feed/,True,2026-12-15T12:40:29+00:00,2026-12-15T12:43:29+00:00,21,active
+NL,NOS,Public,https://feeds.nos.nl/nosnieuwsalgemeen,False,,,0,gaierror [Errno -2] Name or service not known
+NL,DutchNews,Independent,https://www.dutchnews.nl/feed/,False,,,0,ValueError Restricted by robots.txt
+NO,NRK,Public,https://www.nrk.no/toppsaker.rss,False,,,0,ValueError Robots HTTP 403
+NP,The Kathmandu Post,Commercial,https://kathmandupost.com/rss,False,2026-12-15T12:40:36+00:00,,0,No recent items with valid dates
+NZ,RNZ,Public,https://www.rnz.co.nz/rss/national.xml,True,2026-12-15T12:40:27+00:00,2026-12-15T09:01:28+00:00,46,active
+PE,El Comercio,Commercial,https://elcomercio.pe/arc/outboundfeeds/rss/,False,,,0,ValueError HTTP 404
+PG,Post-Courier,Commercial,https://www.postcourier.com.pg/feed/,False,,,0,gaierror [Errno -2] Name or service not known
+PH,Rappler,Independent,https://www.rappler.com/feed/,True,2026-12-15T12:40:37+00:00,2026-12-15T11:00:00+00:00,10,active
+PK,Dawn,Commercial,https://www.dawn.com/feeds/home,True,2026-12-15T12:40:35+00:00,2026-12-15T12:15:49+00:00,26,active
+PL,Notes from Poland,Independent,https://notesfrompoland.com/feed/,True,2026-12-15T12:40:34+00:00,2026-12-15T09:23:40+00:00,12,active
+PR,Centro de Periodismo Investigativo,Independent,https://periodismoinvestigativo.com/feed/,True,2026-12-15T12:42:35+00:00,2026-12-15T10:00:00+00:00,7,active
+PT,Observador,Commercial,https://observador.pt/feed/,True,2026-12-15T12:40:30+00:00,2026-12-15T12:39:15+00:00,51,active
+QA,Al Jazeera,Public,https://www.aljazeera.com/xml/rss/all.xml,True,2026-12-15T12:40:27+00:00,2026-12-15T12:18:24+00:00,25,active
+RO,Romania Insider,Commercial,https://www.romania-insider.com/feed,True,2026-12-15T12:40:44+00:00,2026-12-15T12:28:34+00:00,100,active
+RS,Balkan Insight,Independent,https://balkaninsight.com/feed/,False,,,0,ValueError Restricted by robots.txt
+RW,The New Times,Commercial,https://www.newtimes.co.rw/rss,False,,,0,ValueError Restricted by robots.txt
+SA,Arab News,Commercial,https://www.arabnews.com/rss.xml,True,2026-12-15T12:40:40+00:00,2026-12-15T12:39:33+00:00,49,active
+SD,Sudan Tribune,Independent,https://sudantribune.com/feed/,True,2026-12-15T12:42:35+00:00,2026-12-15T10:44:11+00:00,10,active
+SE,Radio Sweden,Public,https://api.sr.se/api/rss/program/2054,True,2026-12-15T12:40:34+00:00,2026-12-15T11:49:00+00:00,20,active
+SG,CNA,Commercial,https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml,True,2026-12-15T12:40:28+00:00,2026-12-15T12:23:29+00:00,20,active
+SI,Slovenian Press Agency,Government,https://english.sta.si/rss,False,,,0,ValueError HTTP 403
+SN,APS,Government,https://aps.sn/feed/,False,,,0,gaierror [Errno -2] Name or service not known
+SO,Garowe Online,Commercial,https://www.garoweonline.com/en/rss,True,2026-12-15T12:42:35+00:00,2026-12-15T12:35:04+00:00,30,active
+TH,Bangkok Post,Commercial,https://www.bangkokpost.com/rss/data/topstories.xml,True,2026-12-15T12:40:43+00:00,2026-12-15T09:03:00+00:00,10,active
+TR,Anadolu Agency,Government,https://www.aa.com.tr/en/rss/default?cat=guncel,True,2026-12-15T12:40:42+00:00,2026-12-15T12:35:32+00:00,29,active
+TT,Newsday,Commercial,https://newsday.co.tt/feed/,False,,,0,gaierror [Errno -2] Name or service not known
+TW,Focus Taiwan,Public,https://focustaiwan.tw/rss/aall.xml,False,,,0,ValueError HTTP 404
+TZ,The Citizen,Commercial,https://www.thecitizen.co.tz/tanzania/rss,False,,,0,ValueError Restricted by robots.txt
+TZ,Daily News Tanzania,Government,https://dailynews.co.tz/feed/,False,,,0,ValueError Robots HTTP 500
+UA,The Kyiv Independent,Independent,https://kyivindependent.com/feed/,False,,,0,ValueError HTTP 404
+UG,The Independent Uganda,Independent,https://www.independent.co.ug/feed/,False,,,0,ValueError Robots HTTP 502
+UG,Nile Post,Independent,https://nilepost.co.ug/feed,True,2026-12-15T12:42:34+00:00,2026-12-15T12:02:30+00:00,200,active
+US,The New York Times,Commercial,https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml,False,,,0,ProxyError 403 Forbidden
+US,NPR,Independent,https://feeds.npr.org/1001/rss.xml,True,2026-12-15T12:40:48+00:00,2026-12-15T12:31:01+00:00,10,active
+US,The Verge,Commercial,https://www.theverge.com/rss/index.xml,True,2026-12-15T12:40:47+00:00,2026-12-15T12:00:00+00:00,10,active
+US,NASA,Government,https://www.nasa.gov/feed/,True,2026-12-15T12:40:47+00:00,2026-12-15T05:05:00+00:00,10,active
+US,PBS NewsHour,Independent,https://www.pbs.org/newshour/feeds/rss/headlines,True,2026-12-15T12:42:38+00:00,2026-12-14T23:55:16+00:00,20,active
+US,Science News,Independent,https://www.sciencenews.org/feed,True,2026-12-15T12:42:38+00:00,2026-12-14T18:00:00+00:00,20,active
+US,TechCrunch,Commercial,https://techcrunch.com/feed/,True,2026-12-15T12:42:38+00:00,2026-12-15T12:41:58+00:00,20,active
+US,CNBC,Commercial,https://www.cnbc.com/id/100003114/device/rss/rss.html,False,,,0,ValueError Robots HTTP 403
+UY,MercoPress,Independent,https://en.mercopress.com/rss,True,2026-12-15T12:42:37+00:00,2026-12-15T03:48:00+00:00,10,active
+UZ,Gazeta.uz,Commercial,https://www.gazeta.uz/en/rss/,True,2026-12-15T12:42:25+00:00,2026-12-14T19:09:00+00:00,20,active
+VN,VnExpress,Commercial,https://e.vnexpress.net/rss/news.rss,False,,,0,gaierror [Errno -2] Name or service not known
+WS,Samoa Observer,Commercial,https://www.samoaobserver.ws/rss,False,,,0,ValueError HTTP 404
+ZA,Daily Maverick,Independent,https://www.dailymaverick.co.za/feed/,False,,,0,ValueError HTTP 404
+ZA,Mail & Guardian,Commercial,https://mg.co.za/feed/,False,,,0,ValueError HTTP 404
+ZA,News24,Commercial,https://feeds.news24.com/articles/news24/TopStories/rss,False,,,0,gaierror [Errno -2] Name or service not known
+ZM,Lusaka Times,Independent,https://www.lusakatimes.com/feed/,True,2026-12-15T12:42:32+00:00,2026-12-15T09:05:52+00:00,10,active
+ZW,The Herald,Government,https://www.herald.co.zw/feed/,True,2026-12-15T12:40:47+00:00,2026-12-15T12:33:27+00:00,9,active
