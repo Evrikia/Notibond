@@ -14,6 +14,14 @@ with sync_playwright() as p:
     page = browser.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(e))
+    page.on(
+        "response",
+        lambda r: (
+            errors.append(f"{r.status} {r.url}")
+            if "/api/" in r.url and r.status >= 400
+            else None
+        ),
+    )
     page.set_default_timeout(6000)
 
     def click(s):
@@ -30,6 +38,14 @@ with sync_playwright() as p:
 
     page.goto(url)
     expect(page.locator("article").first).to_be_visible()
+    click(".numbers")
+    page.get_by_placeholder("Find a country or publisher").fill("Armenia")
+    page.locator(".directoryControls select").select_option("hy")
+    expect(page.locator(".coverage button").first).to_be_visible()
+    click(".coverage button")
+    expect(page.locator("article .tag").first).to_have_text("Armenia")
+    expect(page.locator("article .meta").first).to_contain_text("Armenian")
+    text("Clear all")
     click("article .bookmark")
     text("Profile")
     expect(page.locator("article")).to_have_count(1)

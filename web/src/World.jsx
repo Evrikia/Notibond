@@ -45,8 +45,41 @@ const nodes = [
   [510, 272],
   [268, 103],
 ];
-export function Flag({ code }) {
-  return <span aria-hidden="true" className={"fi fi-" + code.toLowerCase()} />;
+// Long directories can contain hundreds of different flag images. Only fetch
+// the flags visible in the scroll container and a few rows beyond it.
+const flagObserver =
+  typeof IntersectionObserver === "undefined"
+    ? null
+    : new IntersectionObserver(
+        (entries, observer) => {
+          for (const { isIntersecting, target } of entries) {
+            if (!isIntersecting) continue;
+            target.classList.add(target.dataset.flag);
+            observer.unobserve(target);
+          }
+        },
+        { rootMargin: "160px" },
+      );
+
+function observeFlag(node) {
+  if (!node) return;
+  flagObserver.observe(node);
+  return () => flagObserver.unobserve(node);
+}
+
+export function Flag({ code, lazy = false }) {
+  const icon = "fi-" + code.toLowerCase();
+  return lazy && flagObserver ? (
+    <span
+      key={icon}
+      aria-hidden="true"
+      className="fi"
+      data-flag={icon}
+      ref={observeFlag}
+    />
+  ) : (
+    <span aria-hidden="true" className={"fi " + icon} />
+  );
 }
 export default function World({ select, countries, info }) {
   return (

@@ -2,6 +2,7 @@
 
 import os
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import pycountry
@@ -35,6 +36,17 @@ if sqlite:
         conn.execute("PRAGMA foreign_keys=ON")
         conn.execute("PRAGMA journal_mode=WAL")
         conn.execute("PRAGMA synchronous=NORMAL")
+
+
+@contextmanager
+def write_transaction():
+    """Reserve the SQLite writer before reading rows that inform a write."""
+    with engine.begin() as c:
+        if sqlite:
+            # A deferred reader cannot upgrade a stale WAL snapshot, even
+            # with busy_timeout set. Wait for the writer before reading.
+            c.exec_driver_sql("BEGIN IMMEDIATE")
+        yield c
 
 
 def now():

@@ -90,6 +90,123 @@ export function Modal({ title, close, children, wide = false }) {
     </dialog>
   );
 }
+
+function fold(input) {
+  return input.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+}
+const regionLabels = {};
+function countryText(data, k) {
+  const aliases = {
+    GB: "Britain UK",
+    US: "USA America",
+    AE: "UAE",
+    TR: "Turkey",
+    KR: "Korea",
+    CN: "PRC",
+    AM: "Հայաստան",
+    CZ: "Czech Republic",
+    TW: "Taiwan",
+    CD: "Democratic Republic of the Congo",
+  };
+  const lang = document.documentElement.lang || "en";
+  if (!regionLabels[lang])
+    regionLabels[lang] = new Intl.DisplayNames([lang], { type: "region" });
+  const native = regionLabels[lang].of(k);
+  return fold([data[k].name, native, aliases[k], k].join(" "));
+}
+
+export function Coverage({ data, close, onPick }) {
+  const [q, setQ] = useState("");
+  const [locale, setLocale] = useState("");
+  const { countries, languages } = data;
+  const available = data.sources.filter((r) => r.total);
+  const countryKeys = Object.fromEntries(
+    Object.keys(countries).map((k) => [k, countryText(countries, k)]),
+  );
+  const active = available.filter((r) => r.active);
+  const languageKeys = [...new Set(available.flatMap((r) => r.languages))].sort(
+    (a, b) => languages[a].localeCompare(languages[b]),
+  );
+  const words = fold(q).split(/\s+/);
+  const rows = available
+    .filter((r) => {
+      if (locale && !r.languages.includes(locale)) return false;
+      const key = fold(
+        [
+          r.name,
+          countryKeys[r.country],
+          ...r.languages.map((k) => languages[k]),
+          r.kind,
+        ].join(" "),
+      );
+      return words.every((w) => key.includes(w));
+    })
+    .sort(
+      (a, b) =>
+        countries[a.country].name.localeCompare(countries[b.country].name) ||
+        b.active - a.active ||
+        a.name.localeCompare(b.name),
+    );
+  return (
+    <Modal title={trLabel("Source coverage")} close={close} wide>
+      <p>
+        {active.length} {trLabel("active feeds")} ·{" "}
+        {new Set(active.map((r) => r.country)).size}{" "}
+        {trLabel("countries and territories")} ·{" "}
+        {new Set(active.flatMap((r) => r.languages)).size}{" "}
+        {trLabel("languages")}
+      </p>
+      <div className="directoryControls">
+        <label className="search">
+          <Search />
+          <input
+            type="search"
+            placeholder={trLabel("Find a country or publisher")}
+            aria-label={trLabel("Find a country or publisher")}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+          />
+        </label>
+        <select
+          value={locale}
+          onChange={(e) => setLocale(e.target.value)}
+          aria-label={trLabel("Original language")}
+        >
+          <option value="">{trLabel("All languages")}</option>
+          {languageKeys.map((k) => (
+            <option key={k} value={k}>
+              {languages[k]}
+            </option>
+          ))}
+        </select>
+      </div>
+      <small aria-live="polite">
+        {rows.length} {trLabel("feeds with articles")}
+      </small>
+      <div className="coverage" key={q + locale}>
+        {rows.length === 0 && <p>{trLabel("No matching feeds")}</p>}
+        {rows.map((r) => (
+          <button key={r.id} onClick={() => onPick(r.id, locale)}>
+            <Flag code={r.country} lazy />
+            <div>
+              <span dir="auto">{r.name}</span>
+              <small>
+                {countries[r.country].name} · {r.kind} ·{" "}
+                {r.languages.map((k) => languages[k]).join(", ")}
+              </small>
+            </div>
+            <small>
+              {r.total} {trLabel("articles")}
+              <br />
+              {r.active ? age(r.latest) : trLabel("Inactive")}
+            </small>
+          </button>
+        ))}
+      </div>
+    </Modal>
+  );
+}
+
 export function CountryPicker({
   data,
   initial,
@@ -102,9 +219,7 @@ export function CountryPicker({
     [draft, set] = useState(initial),
     [scope, setScope] = useState(about);
   const keys = Object.keys(data)
-    .filter((k) =>
-      (data[k].name + " " + k).toLowerCase().includes(q.toLowerCase().trim()),
-    )
+    .filter((k) => countryText(data, k).includes(fold(q)))
     .sort(
       (a, b) =>
         +!!data[b].active - +!!data[a].active ||
@@ -152,11 +267,23 @@ export function CountryPicker({
             key={k}
             onClick={() => set(toggle(draft, k))}
           >
-            <Flag code={k} />
+            <Flag code={k} lazy />
             <span>
               {data[k].name}
-              {!scope && !data[k].articles && (
-                <small>{trLabel("No stories yet")}</small>
+              {!scope && (
+                <small>
+                  {data[k].articles
+                    ? data[k].active +
+                      " " +
+                      trLabel(
+                        data[k].active === 1 ? "active feed" : "active feeds",
+                      ) +
+                      " · " +
+                      data[k].articles.toLocaleString() +
+                      " " +
+                      trLabel("articles")
+                    : trLabel("No stories yet")}
+                </small>
               )}
             </span>
             <i>{draft.includes(k) && <Check />}</i>
@@ -207,7 +334,7 @@ export function Filters({ data, current, apply, close }) {
   const src = data.sources
     .filter((x) => x.total)
     .sort((a, b) => a.name.localeCompare(b.name));
-  const langs = [...new Set(src.map((x) => x.language))].sort((a, b) =>
+  const langs = [...new Set(src.flatMap((x) => x.languages))].sort((a, b) =>
     data.languages[a].localeCompare(data.languages[b]),
   );
   return (

@@ -3,10 +3,12 @@ import json
 import logging
 import os
 import random
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from email.utils import parsedate_to_datetime
 
 from rapidfuzz import fuzz
+from rapidfuzz import process as ratios
 from sqlalchemy import exists, func, select
 from sqlalchemy.exc import IntegrityError
 
@@ -26,9 +28,13 @@ from server.db import (
     sources,
     sqlite,
     translations,
+    write_transaction,
 )
 from server.network import Collector
 from server.process import normalize, parse_items, process
+from server.registry import regional_endpoints, validate_regional
+
+REGIONAL = regional_endpoints()
 
 
 def claim():
@@ -58,30 +64,61 @@ def claim():
         return dict(row), jid
 
 
-def match(a, recent):
-    text = normalize(a["title"])
-    for eid, title, pub in recent:
-        if abs(pub - a["published"]) > 129600:
-            continue
-        if fuzz.token_sort_ratio(text, title) >= 83 or (
-            len(set(text.split()) & set(title.split())) >= 5
-            and fuzz.token_set_ratio(text, title) >= 87
+class EventIndex:
+    """Compare titles within the time window, using a token index for partial matches."""
+
+    def __init__(self, rows):
+        self.sorted_titles = []
+        self.rows = []
+        self.postings = defaultdict(list)
+        for row in rows:
+            self.add(row.id, row.title, row.published)
+
+    def add(self, eid, title, published):
+        normalized = normalize(title)
+        words = normalized.split()
+        index = len(self.rows)
+        self.rows.append((eid, normalized, published))
+        self.sorted_titles.append(" ".join(sorted(words)))
+        for word in set(words):
+            self.postings[word].append(index)
+
+    def match(self, article):
+        text = normalize(article["title"])
+        words = text.split()
+        t = article["published"]
+        # Sorting once at insertion preserves the original token_sort_ratio rule.
+        first = len(self.rows)
+        for _, _, index in ratios.extract_iter(
+            " ".join(sorted(words)),
+            self.sorted_titles,
+            scorer=fuzz.ratio,
+            score_cutoff=83,
         ):
-            return eid
+            if abs(t - self.rows[index][2]) <= 129600:
+                first = index
+                break
+        if len(set(words)) >= 5:
+            overlap = defaultdict(int)
+            for word in set(words):
+                for index in self.postings.get(word, ()):
+                    if index >= first:
+                        break
+                    overlap[index] += 1
+                    if overlap[index] == 5:
+                        _, title, pub = self.rows[index]
+                        if (
+                            abs(t - pub) <= 129600
+                            and fuzz.token_set_ratio(text, title) >= 87
+                        ):
+                            first = index
+        return self.rows[first][0] if first < len(self.rows) else None
 
 
 def store_items(c, items):
     if not items:
         return 0
-    recent = [
-        (r.id, normalize(r.title), r.published)
-        for r in c.execute(
-            select(events)
-            .where(events.c.published > now() - 259200)
-            .order_by(events.c.published.desc())
-            .limit(4500)
-        )
-    ]
+    recent = None
     added = 0
     for a, geo in items:
         row = c.execute(
@@ -113,7 +150,16 @@ def store_items(c, items):
                     for tbl in [mentions, translations]:
                         c.execute(tbl.delete().where(tbl.c.article == aid))
                 else:
-                    eid = match(a, recent)
+                    if recent is None:
+                        recent = EventIndex(
+                            c.execute(
+                                select(events)
+                                .where(events.c.published > now() - 259200)
+                                .order_by(events.c.published.desc())
+                                .limit(4500)
+                            )
+                        )
+                    eid = recent.match(a)
                     if not eid:
                         eid = c.execute(
                             events.insert().values(
@@ -129,7 +175,7 @@ def store_items(c, items):
                     )
             if not row:
                 added += 1
-                recent.append((eid, normalize(a["title"]), a["published"]))
+                recent.add(eid, a["title"], a["published"])
         except IntegrityError:
             continue
     return added
@@ -145,12 +191,14 @@ def parse_batch(raw, s):
             items.append(process(d, s))
         except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
             continue
+    if s["url"] in REGIONAL:
+        items = validate_regional(items, s)
     return items, len(rows)
 
 
 def finish(s, jid, items=(), received=0, headers=None, error=None, unchanged=False):
     t = now()
-    with engine.begin() as c:
+    with write_transaction() as c:
         sid = s["id"]
         src = c.execute(select(sources).where(sources.c.id == sid)).mappings().one()
         if src["url"] != s["url"] or not src["enabled"]:

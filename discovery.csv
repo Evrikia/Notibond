@@ -1,28 +1,155 @@
 country,name,url
-CA,The Canadian Press,https://www.thecanadianpress.com/
+AE,Emirates News Agency,https://www.wam.ae/
+AE,Gulf News,https://gulfnews.com/
+AE,The National,https://www.thenationalnews.com/
+AE,Zawya,https://www.zawya.com/
+AF,Pajhwok Afghan News,https://pajhwok.com/
+AM,Mediamax,https://mediamax.am/
+AM,PanARMENIAN.Net,https://www.panarmenian.net/
+AM,Panorama.am,https://www.panorama.am/
+AM,Հրապարակ,https://hraparak.am/
+AO,Angola24Horas,https://www.angola24horas.com/
 AR,Buenos Aires Herald,https://buenosairesherald.com/
-ES,elDiario.es,https://www.eldiario.es/
-ZA,GroundUp,https://groundup.org.za/
-MX,Animal Político,https://animalpolitico.com/
+AT,Salzburger Nachrichten,https://www.sn.at/
+AU,The New Daily,https://www.thenewdaily.com.au/
+AZ,APA News Agency,https://apa.az/
+AZ,AzerNews,https://www.azernews.az/
+BA,Klix.ba,https://www.klix.ba/
 BD,Dhaka Tribune,https://www.dhakatribune.com/
-KE,Nairobi News,https://nairobinews.nation.africa/
-GE,OC Media,https://oc-media.org/
-UG,The Observer,https://observer.ug/
-NZ,Newsroom,https://newsroom.co.nz/
-TT,Trinidad Express,https://trinidadexpress.com/
-GH,Ghana Business News,https://www.ghanabusinessnews.com/
-PY,ABC Color,https://www.abc.com.py/
-PA,La Prensa,https://www.prensa.com/
-NP,Nepali Times,https://nepalitimes.com/
-PK,Pakistan Today,https://www.pakistantoday.com.pk/
-SG,The Independent Singapore,https://theindependent.sg/
-PE,La República,https://larepublica.pe/
-TW,Taipei Times,https://www.taipeitimes.com/
-MG,Madagascar Tribune,https://www.madagascar-tribune.com/
-MU,Le Mauricien,https://www.lemauricien.com/
-VN,Vietnam News,https://vietnamnews.vn/
-KH,Cambodianess,https://cambodianess.com/
-NZ,The Spinoff,https://thespinoff.co.nz/
+BD,যুগান্তর,https://www.jugantor.com/
+BE,EUobserver,https://euobserver.com/
+BG,Bulgarian National Radio,https://bnr.bg/
+BH,Gulf Daily News,https://www.gdnonline.com/
+BJ,La Nation Bénin,https://lanation.bj/
+BL,Le Journal de Saint-Barth,https://www.journaldesaintbarth.com/
+BM,The Royal Gazette,https://www.royalgazette.com/
+BO,El Deber,https://eldeber.com.bo/
+BQ,Bonaire.nu,https://bonaire.nu/
+BQ,The Bonaire Reporter,https://bonairereporter.com/
+BT,Kuensel,https://kuenselonline.com/
+BY,BelTA,https://eng.belta.by/
+BY,Office Life,https://officelife.media/
+CA,The Canadian Press,https://www.thecanadianpress.com/
+CI,Abidjan.net,https://news.abidjan.net/
+CN,36氪,https://36kr.com/
+CN,Xinhua,https://english.news.cn/
+CU,Juventud Rebelde,https://www.juventudrebelde.cu/
+CW,Antilliaans Dagblad,https://antilliaansdagblad.com/
+CW,Curaçao Chronicle,https://www.curacaochronicle.com/
 DK,Copenhagen Post,https://cphpost.dk/
+DO,Listín Diario,https://listindiario.com/
+EC,Primicias,https://www.primicias.ec/
+ES,elDiario.es,https://www.eldiario.es/
+GE,Georgian Journal,https://www.georgianjournal.ge/
+GE,OC Media,https://oc-media.org/
+GG,Guernsey Press,https://guernseypress.com/
+GH,Citi Newsroom,https://citinewsroom.com/
+GH,Ghana Business News,https://www.ghanabusinessnews.com/
+GH,Ghana News Agency,https://gna.org.gh/
+GI,HM Government of Gibraltar,https://www.gibraltar.gov.gi/
+GL,Sermitsiaq,https://www.sermitsiaq.ag/
+GM,The Standard Gambia,https://standard.gm/
+GU,Marianas Business Journal,https://www.mbjguam.com/
+GU,Pacific News Center,https://www.pncguam.com/
+GY,News Room Guyana,https://newsroom.gy/
+HK,The Standard,https://www.thestandard.com.hk/
+HN,El Heraldo Honduras,https://www.elheraldo.hn/
+HT,AyiboPost,https://ayibopost.com/
+ID,Jakarta Globe,https://jakartaglobe.id/
+IL,Haaretz,https://www.haaretz.com/
+IN,இந்து தமிழ்,https://www.hindutamil.in/
+IQ,KirkukNow,https://kirkuknow.com/
+JP,読売新聞,https://www.yomiuri.co.jp/
+KE,Nairobi News,https://nairobinews.nation.africa/
+KH,Cambodianess,https://cambodianess.com/
+KM,La Gazette des Comores,https://lagazettedescomores.com/
+KR,Korea JoongAng Daily,https://koreajoongangdaily.joins.com/
+KR,The Hankyoreh,https://english.hani.co.kr/
+KW,Arab Times Kuwait,https://www.arabtimesonline.com/
+KW,القبس,https://www.alqabas.com/
+KZ,Tengrinews,https://tengrinews.kz/
+KZ,Vlast,https://vlast.kz/
+KZ,Zakon.kz,https://www.zakon.kz/
+LA,Vientiane Times,https://www.vientianetimes.org.la/
+LI,Liechtenstein National Administration,https://www.llv.li/
+LI,Liechtensteiner Vaterland,https://www.vaterland.li/
+LK,Daily Mirror,https://www.dailymirror.lk/
+LR,The Bush Chicken,https://bushchicken.com/
+LS,Lesotho Times,https://lestimes.com/
+LY,The Libya Observer,https://libyaobserver.ly/
+MG,Madagascar Tribune,https://www.madagascar-tribune.com/
+ML,Maliweb,https://www.maliweb.net/
+MN,DNN,https://dnn.mn/
+MN,Gogo News,https://gogo.mn/
+MN,The UB Post,https://www.theubposts.com/
+MO,Macau Post Daily,https://www.macaupostdaily.com/
+MP,Saipan Tribune,https://www.saipantribune.com/
+MR,Agence Mauritanienne d’Information,https://ami.mr/
+MR,Alakhbar,https://alakhbar.info/
+MR,CRIDEM,https://www.cridem.org/
+MT,TVM News,https://tvmnews.mt/
+MU,Le Mauricien,https://www.lemauricien.com/
+MU,L’Express Maurice,https://lexpress.mu/
+MV,The Edition,https://edition.mv/
+MX,Animal Político,https://animalpolitico.com/
+MX,Aristegui Noticias,https://aristeguinoticias.com/
+MY,Berita Harian,https://www.bharian.com.my/
+MY,The Star,https://www.thestar.com.my/
+NC,La Voix du Caillou,https://voixducaillou.nc/
 NG,Premium Times,https://www.premiumtimesng.com/
+NI,El 19 Digital,https://www.el19digital.com/
+NO,The Barents Observer,https://www.thebarentsobserver.com/
+NP,Nepali Times,https://nepalitimes.com/
 NP,Onlinekhabar,https://english.onlinekhabar.com/
+NP,The Himalayan Times,https://thehimalayantimes.com/
+NP,कान्तिपुर,https://ekantipur.com/
+NR,Nauru Government Information Office,https://www.nauru.gov.nr/
+NZ,Interest.co.nz,https://www.interest.co.nz/
+NZ,Newsroom,https://newsroom.co.nz/
+NZ,The Spinoff,https://thespinoff.co.nz/
+OM,أثير,https://www.atheer.om/
+PA,La Prensa,https://www.prensa.com/
+PE,La República,https://larepublica.pe/
+PE,OjoPúblico,https://ojo-publico.com/
+PG,PNG Business News,https://www.pngbusinessnews.com/
+PH,Manila Bulletin,https://mb.com.ph/
+PK,Pakistan Today,https://www.pakistantoday.com.pk/
+PS,WAFA,https://english.wafa.ps/
+PS,وكالة وفا,https://www.wafa.ps/
+PY,ABC Color,https://www.abc.com.py/
+PY,La Nación Paraguay,https://www.lanacion.com.py/
+SA,Argaam,https://www.argaam.com/
+SA,Saudi Gazette,https://saudigazette.com.sa/
+SB,Solomon Star,https://www.solomonstarnews.com/
+SB,Solomon Times Online,https://www.solomontimes.com/
+SC,Seychelles Nation,https://www.nation.sc/
+SG,The Independent Singapore,https://theindependent.sg/
+SK,Teraz.sk,https://www.teraz.sk/
+SL,Awoko,https://awokonewspaper.sl/
+SN,Seneweb,https://www.seneweb.com/
+SO,Somali National News Agency,https://sonna.so/
+SS,The City Review South Sudan,https://cityreviewss.com/
+SS,The Radio Community,https://theradiocommunity.org/
+SX,The Daily Herald Sint Maarten,https://www.thedailyherald.sx/
+TG,Togo Breaking News,https://togobreakingnews.info/
+TH,Thai PBS World,https://www.thaipbsworld.com/
+TH,The Nation,https://www.nationthailand.com/
+TL,Dili Post,https://dilipost.com/
+TM,Turkmenportal,https://turkmenportal.com/
+TN,Tunisie Numérique,https://www.tunisienumerique.com/
+TN,Webdo,https://www.webdo.tn/
+TR,Hürriyet Daily News,https://www.hurriyetdailynews.com/
+TT,Trinidad Express,https://trinidadexpress.com/
+TW,ETtoday,https://www.ettoday.net/
+TW,Taipei Times,https://www.taipeitimes.com/
+TW,Taiwan News,https://www.taiwannews.com.tw/
+UG,The Observer,https://observer.ug/
+US,The Texas Tribune,https://www.texastribune.org/
+VI,Virgin Islands Consortium,https://viconsortium.com/
+VN,Tuoi Tre News,https://tuoitrenews.vn/
+VN,Vietnam News,https://vietnamnews.vn/
+VN,Voice of Vietnam,https://english.vov.vn/
+VU,Vanuatu Business Review,https://vbr.vu/
+WS,Talamua Online News,https://talamua.com/
+ZA,GroundUp,https://groundup.org.za/
+ZM,Zambia Daily Mail,https://www.daily-mail.co.zm/

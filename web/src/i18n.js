@@ -1,5 +1,17 @@
 // Short UI labels. Publisher copy is always displayed in its original language.
 const messages = {
+  "Find a country or publisher": [
+    "Rechercher un pays ou un média",
+    "Buscar país o medio",
+  ],
+  "active feed": ["flux actif", "fuente activa"],
+  "active feeds": ["flux actifs", "fuentes activas"],
+  "countries and territories": ["pays et territoires", "países y territorios"],
+  languages: ["langues", "idiomas"],
+  "feeds with articles": ["flux avec articles", "fuentes con artículos"],
+  "No matching feeds": ["Aucun résultat", "No hay resultados"],
+  articles: ["articles", "artículos"],
+  Inactive: ["Inactif", "Inactivo"],
   Saved: ["Favoris", "Guardados"],
   History: ["Historique", "Historial"],
   Preferences: ["Préférences", "Preferencias"],

@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 from dateutil.parser import parse
 from defusedxml.ElementTree import fromstring
 from langdetect import DetectorFactory, detect
+from langdetect.lang_detect_exception import LangDetectException
 
 from server.db import LANG, NAMES, now
 
@@ -90,6 +91,9 @@ def parse_items(raw, s):
                 image=img,
                 labels=" ".join(t.get("term", "") for t in e.get("tags", [])),
                 language=e.get("language") or feed.feed.get("language"),
+                item_language=e.get("language")
+                if e.get("language") != feed.feed.get("language")
+                else None,
             )
     elif fmt == "sitemap":
         for entry in fromstring(raw).findall("{*}url"):
@@ -237,6 +241,28 @@ def category(t):
     return next((k for k, r in rules.items() if r.search(t)), "General")
 
 
+def article_language(d, s, text):
+    """Keep an explicit article locale and detect each item on mixed feeds."""
+
+    def code(value):
+        return str(value or "").lower().replace("_", "-").split("-")[0]
+
+    item = code(d.get("item_language"))
+    if item in LANG and item != "und":
+        return item
+    # A generic site tag is often wrong for a dedicated language channel.
+    if s["language"] != "und":
+        return s["language"]
+    try:
+        guess = code(detect(text))
+    except LangDetectException:
+        guess = None
+    if guess in LANG:
+        return guess
+    inherited = code(d.get("language"))
+    return inherited if inherited in LANG else "und"
+
+
 def process(d, s):
     title = clean(d["title"])[:600]
     link = canonical(urljoin(s["url"], d["url"])) if d["url"] else ""
@@ -249,17 +275,7 @@ def process(d, s):
     if len(summary) > 350:
         summary = summary[:348].rsplit(" ", 1)[0] + "…"
     text = title + " " + summary
-    lang = str(d.get("language") or "").lower().split("-")[0]
-    # Local-language channels can inherit the site's default language tag.
-    if lang not in LANG or lang != s["language"]:
-        lang = s["language"]
-        if lang == "und" or (len(text) > 85 and not text.isascii()):
-            try:
-                guess = detect(text).split("-")[0]
-                if guess in LANG:
-                    lang = guess
-            except Exception:
-                pass
+    lang = article_language(d, s, text)
     img = d.get("image")
     if img and isinstance(img, str) and s["images"]:
         img = urljoin(s["url"], html.unescape(img))

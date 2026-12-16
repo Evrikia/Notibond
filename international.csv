@@ -1,0 +1,185 @@
+country,language,kind,name,interval,url
+AE,en,Commercial,Gulf Business,3600,https://gulfbusiness.com/feed/
+AF,en,Commercial,Khaama Press,3600,https://www.khaama.com/feed/
+AG,en,Government,ABS Television,7200,https://abstvradio.com/feed/
+AL,sq,Commercial,BalkanWeb,3600,https://www.balkanweb.com/feed/
+AM,hy,Commercial,168 Ժամ,3600,https://168.am/feed
+AM,en,Commercial,Aravot,3600,https://en.aravot.am/feed/
+AM,en,Independent,EVN Report,5400,https://evnreport.com/feed/
+AM,en,Commercial,NEWS.am,3600,https://news.am/eng/rss/
+AM,hy,Commercial,NEWS.am Armenian,3600,https://news.am/arm/rss/
+AM,hy,Independent,Հետք,3600,https://hetq.am/hy/rss
+AR,es,Independent,Agencia Tierra Viva,3600,https://agenciatierraviva.com.ar/feed/
+AR,en,Commercial,Buenos Aires Herald,3600,https://buenosairesherald.com/feed
+AT,de,Commercial,Der Standard,3600,https://www.derstandard.at/rss
+AU,en,Independent,Croakey Health Media,7200,https://www.croakey.org/feed/
+AX,sv,Commercial,Nya Åland,7200,https://www.nyan.ax/feed/
+AX,sv,Public,Ålands Radio,7200,https://alandsradio.ax/rss.xml
+BA,bs,Independent,Detektor,7200,https://detektor.ba/feed/
+BB,en,Commercial,Nation News Barbados,7200,https://nationnews.com/feed/
+BD,en,Commercial,Dhaka Tribune,3600,https://www.dhakatribune.com/feed/
+BE,en,Commercial,Euronews,3600,https://www.euronews.com/rss?level=theme&name=news
+BG,en,Commercial,Novinite,3600,https://www.novinite.com/services/news_rdf.php
+BI,fr,Independent,Iwacu Burundi,3600,https://www.iwacu-burundi.org/feed/
+BO,es,Commercial,El Diario Bolivia,7200,https://www.eldiario.net/portal/feed/
+BR,pt,Independent,Amazônia Real,3600,https://amazoniareal.com.br/feed/
+BR,pt,Independent,Repórter Brasil,3600,https://reporterbrasil.org.br/feed/
+BS,en,Commercial,Bahamas Press,7200,https://www.bahamaspress.com/feed/
+BS,en,Commercial,The Tribune Bahamas,7200,https://www.tribune242.com/rss/headlines/
+BW,en,Commercial,The Botswana Gazette,3600,https://www.thegazette.news/feed/
+BZ,en,Commercial,The San Pedro Sun,7200,https://www.sanpedrosun.com/feed/
+CA,en,Independent,The Local Toronto,3600,https://thelocal.to/feed/
+CF,fr,Commercial,Corbeau News Centrafrique,7200,https://corbeaunews-centrafrique.org/feed/
+CH,de,Commercial,Blick,3600,https://www.blick.ch/news/rss.xml
+CI,fr,Independent,7info,3600,https://7info.ci/rss
+CK,en,Commercial,Cook Islands News,7200,https://www.cookislandsnews.com/feed/
+CL,es,Independent,CIPER Chile,3600,https://www.ciperchile.cl/feed/
+CO,es,Independent,La Silla Vacía,3600,https://www.lasillavacia.com/feed/
+CO,es,Independent,Vorágine,3600,https://voragine.co/feed/
+CR,es,Independent,Semanario Universidad,7200,https://semanariouniversidad.com/feed/
+CY,el,Commercial,Politis,3600,https://politis.com.cy/feed/
+CZ,en,Independent,Brno Daily,3600,https://brnodaily.com/feed/
+DE,de,Independent,Correctiv,7200,https://correctiv.org/feed/
+DK,en,Commercial,Copenhagen Post,3600,https://cphpost.dk/feed/
+DK,da,Independent,Danwatch,7200,https://danwatch.dk/feed/
+DM,en,Independent,Dominica News Online,7200,https://dominicanewsonline.com/news/feed/
+DO,es,Commercial,Diario Libre,7200,https://www.diariolibre.com/rss/portada.xml
+DZ,fr,Commercial,Algérie Eco,3600,https://www.algerie-eco.com/feed/
+EE,en,Independent,Estonian World,7200,https://estonianworld.com/feed/
+EG,en,Commercial,Daily News Egypt,3600,https://www.dailynewsegypt.com/feed/
+ES,es,Independent,elDiario.es,3600,https://www.eldiario.es/rss/
+ET,en,Commercial,Addis Fortune,3600,https://addisfortune.news/feed/
+ET,en,Commercial,Capital Ethiopia,3600,https://capitalethiopia.com/feed/
+FK,en,Commercial,Penguin News,7200,https://penguin-news.com/feed/
+FM,en,Government,FSM National Government,7200,https://gov.fm/feed/
+FO,fo,Public,Kringvarp Føroya,7200,https://kvf.fo/rss.xml
+FO,en,Commercial,Local.fo,7200,https://local.fo/feed/
+FR,fr,Commercial,Numerama,3600,https://www.numerama.com/feed/
+GA,fr,Government,Agence Gabonaise de Presse,3600,https://agpgabon.ga/feed/
+GA,fr,Commercial,Gabon Media Time,3600,https://gabonmediatime.com/feed/
+GD,en,Commercial,The New Today Grenada,7200,https://www.thenewtodaygrenada.com/feed/
+GE,ka,Independent,Batumelebi,3600,https://batumelebi.netgazeti.ge/feed/
+GE,ka,Independent,Netgazeti,3600,https://netgazeti.ge/feed/
+GE,en,Independent,OC Media,3600,https://oc-media.org/feed/
+GF,fr,Commercial,Guyaweb,7200,https://www.guyaweb.com/feed/
+GH,en,Commercial,Ghana Business News,3600,https://www.ghanabusinessnews.com/feed/
+GI,en,Independent,Gibraltar Chronicle,7200,https://www.chronicle.gi/feed/
+GM,en,Commercial,The Point Gambia,3600,https://thepoint.gm/posts/rss/xml
+GN,fr,Commercial,Africaguinee,3600,https://www.africaguinee.com/feed/
+GN,fr,Commercial,Vision Guinée,3600,https://www.visionguinee.info/feed/
+GQ,es,Commercial,AhoraEG,3600,https://ahoraeg.com/feed/
+GR,el,Public,ERT News,3600,https://www.ertnews.gr/feed/
+GR,el,Commercial,To Vima,3600,https://www.tovima.gr/feed/
+HN,es,Independent,Contracorriente,7200,https://contracorriente.red/feed/
+HR,hr,Commercial,Index.hr,3600,https://www.index.hr/rss
+HR,hr,Commercial,N1 Croatia,3600,https://n1info.hr/feed/
+HU,hu,Commercial,24.hu,3600,https://24.hu/feed/
+HU,hu,Commercial,HVG,3600,https://hvg.hu/rss
+IE,en,Independent,Dublin Inquirer,7200,https://www.dublininquirer.com/latest/rss/
+IL,he,Commercial,Ynet,3600,https://www.ynetnews.com/Integration/StoryRss2.xml
+IM,en,Commercial,Isle of Man Today,7200,https://www.iomtoday.co.im/rss
+IN,en,Commercial,Business Standard,3600,https://www.business-standard.com/rss/latest.rss
+IN,en,Commercial,NDTV,3600,https://feeds.feedburner.com/ndtvnews-top-stories
+IN,en,Independent,Scroll.in,3600,https://feeds.feedburner.com/ScrollinArticles.rss
+IN,hi,Commercial,दैनिक भास्कर,3600,https://www.bhaskar.com/rss-v1--category-1061.xml
+IQ,en,Commercial,Iraqi News,3600,https://www.iraqinews.com/feed/
+IR,fa,Government,ایرنا,3600,https://www.irna.ir/rss
+IR,fa,Government,خبرگزاری مهر,3600,https://www.mehrnews.com/rss
+IS,en,Independent,The Reykjavík Grapevine,7200,https://grapevine.is/feed/
+JE,en,Commercial,Bailiwick Express,7200,https://www.bailiwickexpress.com/feed/
+JE,en,Commercial,Jersey Evening Post,7200,https://jerseyeveningpost.com/feed/
+JO,ar,Commercial,Roya News,3600,https://en.royanews.tv/rss
+JP,ja,Commercial,Gigazine,3600,https://gigazine.net/news/rss_2.0/
+JP,en,Commercial,SoraNews24,3600,https://soranews24.com/feed/
+KG,ru,Commercial,24.kg,3600,https://24.kg/rss/
+KG,en,Commercial,24.kg English,3600,https://24.kg/english/rss/
+KH,en,Commercial,B2B Cambodia,3600,https://www.b2b-cambodia.com/feed/
+KH,en,Independent,CamboJA News,3600,https://cambojanews.com/feed/
+KI,en,Government,Broadcasting and Publications Authority,7200,https://bpa.org.ki/feed/
+KM,fr,Independent,Comores Infos,7200,https://www.comoresinfos.net/feed/
+KN,en,Commercial,The St Kitts Nevis Observer,7200,https://www.thestkittsnevisobserver.com/feed/
+KR,ko,Commercial,ZDNet Korea,3600,https://feeds.feedburner.com/zdkorea
+KR,ko,Commercial,매일경제,3600,https://www.mk.co.kr/rss/30000001/
+KR,ko,Public,연합뉴스,3600,https://www.yna.co.kr/rss/news.xml
+KY,en,Commercial,Cayman News Service,7200,https://caymannewsservice.com/feed/
+LA,en,Commercial,Laotian Times,3600,https://laotiantimes.com/feed/
+LB,en,Independent,Daraj,3600,https://daraj.media/en/feed/
+LB,en,Commercial,Executive Magazine,7200,https://www.executive-magazine.com/feed
+LB,ar,Independent,درج,3600,https://daraj.media/feed/
+LC,en,Commercial,The Voice Saint Lucia,7200,https://thevoiceslu.com/feed/
+LY,en,Commercial,Libya Review,3600,https://libyareview.com/feed/
+MC,en,Commercial,News.MC,7200,https://news.mc/feed/
+MD,ro,Independent,TV8 Moldova,3600,https://tv8.md/rss
+ME,sr,Commercial,Vijesti,3600,https://www.vijesti.me/rss
+MG,fr,Commercial,Madagascar Tribune,3600,https://www.madagascar-tribune.com/spip.php?page=backend
+MH,en,Independent,The Marshall Islands Journal,7200,https://marshallislandsjournal.com/feed/
+MK,mk,Commercial,Sloboden Pečat,3600,https://www.slobodenpecat.mk/feed/
+ML,fr,Commercial,Malijet,3600,https://malijet.com/feed/
+MM,en,Government,Global New Light of Myanmar,3600,https://www.gnlm.com.mm/feed/
+MO,pt,Commercial,Hoje Macau,3600,https://hojemacau.com.mo/feed/
+MO,en,Commercial,Macau Daily Times,3600,https://macaudailytimes.com.mo/feed
+MS,en,Commercial,Discover Montserrat,7200,https://discovermni.com/feed/
+MT,en,Independent,The Shift News,3600,https://theshiftnews.com/feed/
+MW,en,Commercial,Times Group Malawi,3600,https://times.mw/feed/
+NA,en,Government,New Era Namibia,3600,https://neweralive.na/feed/
+NC,fr,Commercial,Les Nouvelles Calédoniennes,7200,https://www.lnc.nc/rss.xml
+NG,en,Independent,Premium Times,3600,https://www.premiumtimesng.com/feed
+NG,en,Commercial,Vanguard Nigeria,3600,https://www.vanguardngr.com/feed/
+NL,nl,Commercial,NRC,3600,https://www.nrc.nl/rss/
+NL,nl,Commercial,NU.nl,3600,https://www.nu.nl/rss/Algemeen
+NL,en,Independent,The Moscow Times,3600,https://www.themoscowtimes.com/rss/news
+NP,en,Independent,Nepali Times,3600,https://nepalitimes.com/feed
+NP,en,Independent,Onlinekhabar,3600,https://english.onlinekhabar.com/feed
+NP,ne,Commercial,सेतोपाटी,3600,https://www.setopati.com/feed
+NZ,en,Independent,Kaniva Tonga,3600,https://kanivatonga.co.nz/feed/
+NZ,en,Independent,Newsroom,3600,https://newsroom.co.nz/feed/
+NZ,en,Commercial,Times Online,3600,https://www.times.co.nz/feed/
+PF,fr,Commercial,Tahiti Infos,7200,https://www.tahiti-infos.com/xml/syndication.rss
+PK,en,Government,Associated Press of Pakistan,3600,https://www.app.com.pk/feed/
+PK,en,Commercial,Geo News Entertainment,3600,https://www.geo.tv/rss/1/0
+PK,en,Commercial,ProPakistani,3600,https://propakistani.pk/feed/
+PK,ur,Commercial,جنگ,3600,https://jang.com.pk/rss/1/1
+PR,es,Commercial,El Nuevo Día,7200,https://www.elnuevodia.com/arc/outboundfeeds/rss/?outputType=xml
+RE,fr,Commercial,Zinfos974 – Faits divers,3600,https://www.zinfos974.com/feed/
+RO,ro,Commercial,HotNews,3600,https://hotnews.ro/feed
+RS,sr,Public,Radio Television of Serbia,3600,https://www.rts.rs/vesti/rss.html
+RU,ru,Commercial,Business Online,3600,https://www.business-gazeta.ru/rss.xml
+RU,ru,Commercial,Kommersant,3600,https://www.kommersant.ru/RSS/news.xml
+RU,ru,Commercial,Lenta.ru,3600,https://lenta.ru/rss/news
+RU,ru,Government,RIA Novosti,3600,https://ria.ru/export/rss2/archive/index.xml
+RW,en,Commercial,Rwanda Dispatch,3600,https://rwandadispatch.com/feed/
+SA,ar,Commercial,عكاظ,3600,https://www.okaz.com.sa/rssFeed/0
+SG,en,Commercial,The Business Times,3600,https://www.businesstimes.com.sg/rss/singapore
+SG,en,Commercial,The Straits Times,3600,https://www.straitstimes.com/news/singapore/rss.xml
+SG,en,Commercial,Vulcan Post,3600,https://vulcanpost.com/feed/
+SH,en,Government,St Helena Government,7200,https://www.sainthelena.gov.sh/feed/
+SM,it,Commercial,San Marino Fixing,7200,https://sanmarinofixing.com/feed/
+SY,en,Independent,North Press Agency,3600,https://npasyria.com/en/feed/
+TC,en,Commercial,Magnetic Media,7200,https://magneticmediatv.com/feed/
+TD,fr,Commercial,Le Pays Tchad,7200,https://www.lepaystchad.com/feed/
+TD,fr,Independent,Tchadinfos,3600,https://tchadinfos.com/feed/
+TG,fr,Government,Togo Presse,3600,https://togopresse.tg/feed/
+TH,en,Commercial,The Thaiger,3600,https://thethaiger.com/feed
+TH,th,Commercial,มติชน,3600,https://www.matichon.co.th/feed
+TJ,en,Independent,Asia-Plus,3600,https://asiaplustj.info/en/rss.xml
+TJ,ru,Independent,Asia-Plus Russian,3600,https://asiaplustj.info/ru/rss.xml
+TJ,ru,Commercial,Avesta,3600,https://avesta.tj/feed/
+TR,tr,Independent,Bianet,3600,https://bianet.org/bianet.rss
+TT,en,Commercial,CNC3,7200,https://www.cnc3.co.tt/feed/
+TZ,en,Commercial,TanzaniaInvest,3600,https://www.tanzaniainvest.com/feed
+UG,en,Independent,The Observer,3600,https://observer.ug/feed/
+US,en,Commercial,Ars Technica,3600,https://feeds.arstechnica.com/arstechnica/index
+US,en,Independent,Mongabay,3600,https://news.mongabay.com/feed/
+US,en,Independent,ProPublica,3600,https://www.propublica.org/feeds/propublica/main
+US,en,Independent,The Conversation US,3600,https://theconversation.com/us/articles.atom
+UZ,ru,Commercial,Gazeta.uz Russian,3600,https://www.gazeta.uz/ru/rss/
+UZ,uz,Commercial,Kun.uz,3600,https://kun.uz/news/rss?l=en
+VA,en,Government,Vatican News,3600,https://www.vaticannews.va/en.rss.xml
+VC,en,Commercial,St Vincent Times,7200,https://www.stvincenttimes.com/feed/
+VE,es,Commercial,Últimas Noticias,7200,https://ultimasnoticias.com.ve/feed/
+VG,en,Commercial,BVI News,7200,https://bvinews.com/feed/
+YE,en,Independent,Sana’a Center for Strategic Studies,7200,https://sanaacenter.org/feed
+YT,fr,Commercial,Le Journal de Mayotte,3600,https://lejournaldemayotte.yt/feed/
+YT,fr,Commercial,Mayotte Hebdo,3600,https://www.mayottehebdo.com/feed/
+ZA,en,Independent,GroundUp,3600,https://www.groundup.org.za/sitenews/rss/
+ZA,en,Commercial,MyBroadband,3600,https://mybroadband.co.za/news/feed

@@ -4,6 +4,8 @@ Connecting the world through information.
 
 Notibond is a reader and autonomous aggregator for publisher-supplied news. The database starts empty. Only articles collected from actual endpoints appear in the app. The API never fetches stories in response to browsing. A background collector, a thumbnail worker and a publisher discovery service run independently.
 
+[Browse the country and publisher list](COVERAGE.md) or [inspect the latest recorded check of every feed](coverage.csv). Inside the app, open **Source coverage** to search by publisher or country and narrow the list by article language. Select a result to open its stories. The country picker also shows the number of active feeds and visible articles for each location.
+
 ## Local launch
 
 Use Python 3.12, Node 24 and npm. From the directory containing this README, run the following in a POSIX shell.
@@ -36,11 +38,13 @@ Use the Sources tab for verification, health, format, trust weighting, media per
 
 ## Coverage and rights
 
-- sources.csv and more.csv seed 142 endpoints on first launch. coverage.csv records a real check of each endpoint including failures. Recreate this operational snapshot with `python -m server.snapshot > coverage.csv`. Availability and publishing times change continuously. The runtime registry is the database. Changes to seed files alone do not overwrite operator settings.
+- The initial registry combines 142 endpoints in `sources.csv` and `more.csv`, 184 in `international.csv` and 192 in `regional.csv`. Migration 005 adds the last two lists to existing installations. It skips duplicate endpoints and previously dismissed candidates, and preserves operator changes. New feeds start with images disabled.
+- Each regional feed must supply at least two distinct stories from its own domain published in the past week before initial verification. The collector schedules first checks 30 seconds apart, rotating through countries. A fresh install therefore takes at least 95 minutes to check the whole regional list. You can read stories during this time.
+- Active feeds have a visible article from the past seven days, a successful check in the past 48 hours and fewer than three consecutive failures. Editions in different languages can have separate feeds. To refresh both coverage reports on a database containing only public source URLs, run `python -m server.snapshot --directory COVERAGE.md > coverage.csv`. The CSV includes failed and pending checks. Inspect custom URLs and diagnostics for sensitive data before sharing.
 - The country selector covers the ISO list plus Kosovo. Countries without active sources may still have stories under Stories about. Availability depends on publisher access and recent publication. The UI reports active coverage and shows an empty state for missing stories.
 - Publisher types are initial classifications for review. Public includes publicly funded broadcasters. A successful parse verifies availability and format only. It does not establish rights, accuracy, independence or impartiality. Endpoint checks, machine classifications and ownership labels require editorial oversight.
 - Only metadata, short supplied excerpts and links are used. No generative summaries or invented replacement stories. A source without a description has an original-story link. Images come from feed media, pass technical checks and expire from the cache. Rights remain with publishers. The sample registry is for local evaluation. Review each source's terms, image and excerpt permissions, attribution requirements and licensing before redistribution or public use. Disable unapproved sources and image retrieval. Run without the thumbnail process for a text-only deployment.
-- The daily discovery service checks alternate feed links on curated public pages in discovery.csv for countries needing more coverage. Add vetted pages to extend the directory. It never enrolls newly found publishers automatically. Additional JSON API, Atom, news sitemap or authorized structured pages can be configured via /admin. No paywall handling or general-purpose site spider is included.
+- The daily discovery service checks alternate feed links on 154 curated public pages in discovery.csv for countries needing more coverage. Add vetted pages to extend the directory. It never enrolls newly found publishers automatically. Additional JSON API, Atom, news sitemap or authorized structured pages can be configured via /admin. No paywall handling or general-purpose site spider is included.
 - The adapted globe and newspaper icon is based on the supplied Notibond artwork. Map geometry comes from Natural Earth via world-atlas. The app uses flag-icons, Lucide, Inter and Manrope. Their respective licenses ship with the npm packages.
 
 ## Integrations and limits
@@ -53,11 +57,12 @@ Notifications are daily in-app counts for signed-in readers who opt in. There is
 
 ```sh
 python -m pytest -q
+PYTHONPATH=. python tests/check_live.py
 python -m pip install playwright
 python -m playwright install chromium
 python tests/browser.py
 ```
 
-The API tests create an isolated temporary database and synthetic parser fixtures. The separate browser check uses an already running local instance with a completed collection, including at least three stories each from Armenia, Brazil, Japan and France. It registers and then deletes a temporary test account. Use APP_URL to choose a dedicated test server. System Chromium can be used instead of the Playwright download. Test coverage includes the country balance rule, URL handling, parsing formats, updates, events, failed checks, permissions, session lifecycle, admin moderation, privacy controls and mobile widths. A public production launch still requires security review, load testing, rights clearance and an operational plan.
+The API tests create an isolated temporary database and synthetic parser fixtures. After collection, the read-only `check_live.py` checks the configured database for a real result from each active country, feed and article language. The separate browser check uses an already running local instance with a completed collection, including at least three stories each from Armenia, Brazil, Japan and France. It registers and then deletes a temporary test account. Use APP_URL to choose a dedicated test server. System Chromium can be used instead of the Playwright download. Test coverage includes the country balance rule, URL handling, parsing formats, updates, events, failed checks, permissions, session lifecycle, admin moderation, privacy controls and mobile widths. A public production launch still requires security review, load testing, rights clearance and an operational plan.
 
 See ARCHITECTURE.md for the data model, scheduling and deployment. API.md covers the HTTP contract. Interactive OpenAPI docs are available at /docs.

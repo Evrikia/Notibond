@@ -12,12 +12,20 @@ from sqlalchemy.exc import IntegrityError
 from server.db import candidates, engine, migrate, now, root, select, sources
 from server.network import Collector, public
 from server.recommend import coverage
+from server.registry import endpoint
 
 
 async def scan(net, row):
     try:
         _, _, body = await asyncio.wait_for(net.get(row["url"]), 40)
         doc = BeautifulSoup(body, "html.parser")
+        with engine.connect() as c:
+            known = {
+                endpoint(url)
+                for table in (sources, candidates)
+                for url in c.scalars(select(table.c.url))
+            }
+        found = 0
         for node in doc.select("link[rel~=alternate][href]"):
             if node.get("type") not in (
                 "application/rss+xml",
@@ -25,12 +33,16 @@ async def scan(net, row):
                 "application/feed+json",
             ):
                 continue
-            url = urljoin(row["url"], node["href"])
-            public(url)
-            if "comment" in url.lower():
+            try:
+                url = urljoin(row["url"], node["href"])
+                public(url)
+            except ValueError:
                 continue
-            with engine.begin() as c:
-                if not c.scalar(select(sources.c.id).where(sources.c.url == url)):
+            key = endpoint(url)
+            if "comment" in url.lower() or key in known:
+                continue
+            try:
+                with engine.begin() as c:
                     c.execute(
                         candidates.insert().values(
                             country=row["country"],
@@ -39,9 +51,12 @@ async def scan(net, row):
                             found=now(),
                         )
                     )
-            return
-    except IntegrityError:
-        return
+            except IntegrityError:
+                continue
+            known.add(key)
+            found += 1
+            if found >= 5:
+                break
     except Exception as exc:
         logging.warning(
             "Discovery unavailable for %s: %s", row["name"], type(exc).__name__

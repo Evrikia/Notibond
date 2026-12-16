@@ -29,3 +29,9 @@ curl -X POST http://127.0.0.1:3000/api/discover \
 | POST /api/admin/{action}/{id} | Dismiss candidates or hide or keep reported stories |
 
 For latest pagination, pass the final result's published time as before and its ID as last_id. In random and trending modes, send previously returned page IDs in exclude, up to 5,000. Send recently displayed guest IDs in seen to reduce their weight. An empty countries array represents worldwide. With about true the filter uses mentions. With about false it uses publisher headquarters. Country codes use ISO two-letter identifiers plus XK. The coverage response gives available keys and labels. Visible article rows include event, related report count, publisher, source ID, country, mentions, category, original language, time, title, excerpt if supplied, original URL and thumbnail availability.
+
+## Coverage fields
+
+Each entry in `sources` has a configured `language` and a `languages` array of language codes found in its visible articles. The configured value `und` enables item-level language detection. Use `languages` for reader filters. Set both `source` and `language` on a discovery request to read one language from a multilingual publisher.
+
+The `active` flag requires verification, a successful check within 48 hours, fewer than three consecutive failures and a visible article published within seven days. A country’s `registered` count includes enabled feeds still awaiting verification. Its `active` count only includes those passing these checks. `articles` includes older visible articles. The public registry is cached for up to 45 seconds.

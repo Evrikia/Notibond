@@ -27,6 +27,7 @@ from server.db import (
     sessions,
     sqlite,
     users,
+    write_transaction,
 )
 from server.recommend import a, base, decorate
 
@@ -303,7 +304,7 @@ def record(x: Action, uid=Depends(required)):
     from sqlalchemy.dialects.postgresql import insert as pg
     from sqlalchemy.dialects.sqlite import insert as lite
 
-    with engine.begin() as c:
+    with write_transaction() as c:
         if x.action == "clear":
             clear(c, uid)
         elif x.action == "read":
@@ -323,9 +324,10 @@ def record(x: Action, uid=Depends(required)):
                 "opened": dict(opened=now(), seen=now()),
                 "seen": dict(seen=now()),
             }[x.action]
-            for aid in c.scalars(select(a.id).where(a.id.in_(x.ids))):
+            ids = c.scalars(select(a.id).where(a.id.in_(x.ids))).all()
+            if ids:
                 q = (lite if sqlite else pg)(activity).values(
-                    user=uid, article=aid, **vals
+                    [dict(user=uid, article=aid, **vals) for aid in ids]
                 )
                 c.execute(
                     q.on_conflict_do_update(

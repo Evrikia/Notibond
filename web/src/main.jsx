@@ -44,7 +44,7 @@ import {
   CountryPicker,
   Detail,
   Filters,
-  age,
+  Coverage,
 } from "./common";
 import World, { Flag } from "./World";
 import Profile, { Auth, defaultPref } from "./Profile";
@@ -768,46 +768,15 @@ function App() {
         </Modal>
       )}
       {modal === "coverage" && (
-        <Modal title={trLabel("Source coverage")} close={close} wide>
-          <p>
-            {active.length} active sources across {count} countries. Active
-            sources have recent articles and a successful check in the last 48
-            hours. Availability varies by publisher.
-          </p>
-          <div className="coverage">
-            {data.sources
-              .filter((r) => r.total)
-              .sort((a, b) =>
-                data.countries[a.country].name.localeCompare(
-                  data.countries[b.country].name,
-                ),
-              )
-              .map((r) => (
-                <button
-                  key={r.id}
-                  onClick={() => {
-                    reset();
-                    filter({ ...clean, source: r.id });
-                    navigate("/");
-                  }}
-                >
-                  <Flag code={r.country} />
-                  <div>
-                    {r.name}
-                    <small>
-                      {data.countries[r.country].name} · {r.kind} ·{" "}
-                      {data.languages[r.language]}
-                    </small>
-                  </div>
-                  <small>
-                    {r.total} articles
-                    <br />
-                    {r.active ? age(r.latest) : "Inactive"}
-                  </small>
-                </button>
-              ))}
-          </div>
-        </Modal>
+        <Coverage
+          data={data}
+          close={close}
+          onPick={(source, language) => {
+            reset();
+            filter({ ...clean, source, language });
+            navigate("/");
+          }}
+        />
       )}
       {toast && (
         <div role="status" className="toast">

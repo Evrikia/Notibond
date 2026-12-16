@@ -240,3 +240,250 @@ def test_discovery(client):
         )
     with engine.connect() as c:
         assert c.scalars(select(candidates.c.url)).all() == ["https://example.org/feed"]
+
+
+def test_expansion_is_idempotent_and_respects_admin_settings(client, tmp_path):
+    from server.db import root
+    from server.registry import register
+
+    with engine.begin() as c:
+        assert register(c, root / "international.csv") == {}
+        assert len(c.scalars(select(sources.c.country).distinct()).all()) >= 147
+        url = "https://example.org/feed"
+        c.execute(
+            candidates.insert().values(
+                country="AM", name="Example", url=url, found=now()
+            )
+        )
+        path = tmp_path / "reviewed.csv"
+        path.write_text(
+            "country,language,kind,name,interval,url\nAM,hy,Independent,Example,3600,"
+            + url
+            + "/\n"
+        )
+        sid = register(c, path)[url + "/"]
+        assert (
+            c.scalar(select(candidates.c.dismissed).where(candidates.c.url == url)) == 1
+        )
+        assert c.scalar(select(health.c.source).where(health.c.source == sid)) == sid
+        c.execute(sources.update().where(sources.c.id == sid).values(enabled=0))
+        assert register(c, path) == {}
+        assert c.scalar(select(sources.c.enabled).where(sources.c.id == sid)) == 0
+        path.write_text(path.read_text().replace("example.org", "another.example.org"))
+        c.execute(
+            candidates.insert().values(
+                country="AM",
+                name="Rejected",
+                url="https://another.example.org/feed",
+                found=now(),
+                dismissed=1,
+            )
+        )
+        assert register(c, path) == {}
+        assert not c.scalar(
+            select(sources.c.id).where(sources.c.url.like("%another.example.org%"))
+        )
+
+
+def test_news_event_index():
+    from server.worker import EventIndex
+
+    idx = EventIndex([])
+    t = now()
+    idx.add(1, "Scientists discover new species near lake", t)
+    idx.add(2, "First library in town opens on Sunday", t)
+    assert (
+        idx.match(dict(title="New species near lake scientists discover", published=t))
+        == 1
+    )
+    assert (
+        idx.match(
+            dict(
+                title="First library in town opens on Sunday after four years of extensive renovations",
+                published=t,
+            )
+        )
+        == 2
+    )
+    assert (
+        idx.match(
+            dict(title="First library in town opens on Sunday", published=t + 48 * 3600)
+        )
+        is None
+    )
+    assert (
+        idx.match(dict(title="Geologists in Iceland study glaciers", published=t))
+        is None
+    )
+
+
+def test_armenian_and_georgian_channels_keep_their_languages():
+    for lang, title in [
+        ("hy", "Հայաստանի Հանրապետության Ազգային ժողովի նիստը"),
+        ("ka", "საქართველოს საზოგადოებრივი მაუწყებელი"),
+    ]:
+        source = dict(id=1, language=lang, images=0, url="https://example.org/rss")
+        article = dict(
+            title=title,
+            url="/news",
+            summary=title * 4,
+            published=formatdate(now() - 1),
+            language="en",
+        )
+        assert process(article, source)[0]["language"] == lang
+
+
+def test_regional_verification_rejects_stale_or_unrelated_metadata():
+    from server.registry import validate_regional
+
+    src = {"url": "https://www.example.org/feed", "verified": False}
+
+    def item(link, age=60):
+        return (dict(url=link, published=now() - age, digest=link), [])
+
+    first = item("https://example.org/headlines/one")
+    other = item("https://different-example.org/headlines/second")
+    stale = item("https://example.org/stale", 8 * 86400)
+    with pytest.raises(ValueError):
+        validate_regional([first, other, first, stale], src)
+    second = item("https://news.example.org/two")
+    assert validate_regional([first, other, second], src) == [first, second]
+    assert validate_regional([first, other], {**src, "verified": True}) == [first]
+
+
+def test_regional_checks_are_spread_by_country(client, tmp_path):
+    from server.registry import schedule_regional
+
+    path = tmp_path / "regional.csv"
+    path.write_text(
+        "country,language,kind,name,interval,url\n"
+        "JP,ja,Independent,First,3600,https://japan.example.org/rss\n"
+        "JP,ja,Public,Second,3600,https://news.example.org/feed\n"
+        "AM,hy,Commercial,Third,3600,https://armenia.example.org/feed\n"
+    )
+    with engine.begin() as c:
+        registered = schedule_regional(c, path)
+        assert len(registered) == 3
+        assert schedule_regional(c, path) == {}
+        rows = c.execute(
+            select(sources.c.country, health.c.due, sources.c.verified)
+            .join(health)
+            .where(sources.c.id.in_(registered.values()))
+            .order_by(health.c.due)
+        ).all()
+        assert [r.country for r in rows] == ["JP", "AM", "JP"]
+        assert [r.due - rows[0].due for r in rows] == [0, 30, 60]
+        assert not any(r.verified for r in rows)
+
+
+def test_mixed_languages_are_searchable_and_hidden_stories_excluded(client):
+    from server.process import article_language
+    from server.recommend import coverage
+
+    with engine.begin() as c:
+        s = dict(c.execute(select(sources).where(sources.c.id == 1)).mappings().one())
+        s["language"] = "und"
+        c.execute(
+            sources.update().where(sources.c.id == 1).values(language="und", verified=1)
+        )
+        assert article_language({"item_language": "hy-AM"}, s, "Test") == "hy"
+        items = [
+            process(
+                dict(
+                    title=title,
+                    language="en",
+                    url=f"/article/{num}",
+                    published=formatdate(now() - 60),
+                ),
+                s,
+            )
+            for num, title in enumerate(
+                [
+                    "The school will open its new library to all students in the autumn",
+                    "Les élèves de cette école ont visité la bibliothèque de leur ville ce matin",
+                ]
+            )
+        ]
+        assert store_items(c, items) == 2
+        feed = next(x for x in coverage(c)["sources"] if x["id"] == 1)
+        assert feed["languages"] == ["en", "fr"]
+    french = client.post("/api/discover", json={"source": 1, "language": "fr"}).json()
+    assert len(french) == 1 and french[0]["language"] == "fr"
+    with engine.begin() as c:
+        c.execute(articles.update().where(articles.c.language == "fr").values(hidden=1))
+        assert coverage(c)["countries"][s["country"]]["languages"] == ["en"]
+        c.execute(sources.update().where(sources.c.id == 1).values(verified=0))
+        assert not coverage(c)["countries"][s["country"]]["languages"]
+
+
+def test_discovery_checks_additional_feeds_without_reopening_dismissals(client):
+    class Net:
+        async def get(self, url):
+            return (
+                200,
+                {},
+                b"""
+              <link rel="alternate" type="application/rss+xml" href="http://example.org/unencrypted">
+              <link rel="alternate" type="application/rss+xml" href="/feed/">
+              <link rel="alternate" type="application/rss+xml" href="/comments/feed">
+              <link rel="alternate" type="application/atom+xml" href="/local">
+              <link rel="alternate" type="application/rss+xml" href="/science">
+              <link rel="alternate" type="application/rss+xml" href="/science/">
+            """,
+            )
+
+    with engine.begin() as c:
+        c.execute(
+            candidates.insert().values(
+                country="AM",
+                name="Local",
+                url="https://www.example.org/feed",
+                found=now(),
+                dismissed=1,
+            )
+        )
+    asyncio.run(
+        scan(Net(), dict(country="AM", name="Local", url="https://example.org"))
+    )
+    with engine.connect() as c:
+        assert set(
+            c.scalars(select(candidates.c.url).where(candidates.c.dismissed == 0))
+        ) == {"https://example.org/local", "https://example.org/science"}
+
+
+def test_activity_batches_during_parallel_ingestion(client):
+    from concurrent.futures import ThreadPoolExecutor
+    from server.auth import Action, record
+    from server.db import activity, write_transaction
+
+    with engine.begin() as c:
+        d, s = seed(c)
+        store_items(
+            c,
+            [
+                process(
+                    dict(d, title=f"Local announcement number {i}", url=f"/news/{i}"), s
+                )
+                for i in range(12)
+            ],
+        )
+        ids = c.scalars(select(articles.c.id)).all()
+    uid = client.post(
+        "/api/auth/register",
+        json={"email": "local@example.org", "password": "test-only-password"},
+    ).json()["id"]
+    with ThreadPoolExecutor(3) as pool:
+        with write_transaction() as c:
+            c.execute(health.update().where(health.c.source == 1).values(last_ok=now()))
+            tasks = [
+                pool.submit(
+                    record, Action(action=action, ids=ids + [ids[0], 999999]), uid
+                )
+                for action in ("seen", "save", "opened")
+            ]
+        for task in tasks:
+            assert task.result(timeout=10) == {}
+    with engine.connect() as c:
+        rows = c.execute(select(activity).where(activity.c.user == uid)).all()
+        assert len(rows) == len(ids)
+        assert all(r.saved and r.seen and r.opened for r in rows)

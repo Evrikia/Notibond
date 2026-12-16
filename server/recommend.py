@@ -70,6 +70,7 @@ def decorate(c, rows):
                 a.event.in_([x["event"] for x in out.values()]),
                 a.hidden == 0,
                 s.enabled == 1,
+                s.verified == 1,
             )
             .group_by(a.event)
         ).all()
@@ -81,6 +82,8 @@ def decorate(c, rows):
 
 def rank(rows, k, seen, prefs, mode, topics=False):
     counts = Counter(x["event"] for x in rows)
+    country_supply = Counter(x["country"] for x in rows)
+    publisher_supply = Counter(x["source"] for x in rows)
 
     def quality(x):
         age = max(0, now() - x["published"]) / 3600
@@ -101,15 +104,17 @@ def rank(rows, k, seen, prefs, mode, topics=False):
         if x["summary"]:
             weight *= 1.9
         if x["photo"]:
-            weight *= 4
-        return weight / random.expovariate(1)
+            weight *= 1.6
+        # Heavy publishers otherwise have more tickets in the random draw.
+        supply = (country_supply[x["country"]] * publisher_supply[x["source"]]) ** 0.36
+        return weight / supply / random.expovariate(1)
 
     scored = [(quality(x), x) for x in rows]
     used = Counter()
     output = []
     for i in range(min(k, len(rows))):
 
-        def score(pair):
+        def score(pair, position=i):
             val, x = pair
             if mode == "random":
                 val /= (
@@ -117,11 +122,11 @@ def rank(rows, k, seen, prefs, mode, topics=False):
                     * (1 + used[x["source"]])
                     * (1 + used[x["category"]]) ** 0.8
                 )
-                if i < 6 and x["photo"]:
+                if position < 3 and x["photo"]:
                     val *= 150
-                if i < 6 and x["language"] == prefs.get("ui", "en"):
+                if position < 3 and x["language"] == prefs.get("ui", "en"):
                     val *= 10
-                if i < 6 and x["summary"]:
+                if position < 3 and x["summary"]:
                     val *= 40
             return val / (1 + used[("event", x["event"])] * 500)
 
@@ -234,6 +239,7 @@ def coverage(c):
             s.language,
             s.name,
             s.kind,
+            s.verified,
             h.last_ok,
             h.failures,
             h.parsed,
@@ -247,11 +253,23 @@ def coverage(c):
         .outerjoin(stats, stats.c.source == s.id)
         .where(s.enabled == 1)
     )
+    languages = {}
+    for sid, lang in c.execute(
+        select(a.source, a.language)
+        .where(a.hidden == 0)
+        .distinct()
+        .order_by(a.language)
+    ):
+        languages.setdefault(sid, []).append(lang)
     rows = [
         dict(
             r,
+            languages=languages.get(r.id, []) if r.verified else [],
+            total=r.total if r.verified else None,
+            latest=r.latest if r.verified else None,
             active=bool(
-                r.latest
+                r.verified
+                and r.latest
                 and r.latest > now() - 604800
                 and r.last_ok > now() - 172800
                 and r.failures < 3
@@ -278,8 +296,9 @@ def coverage(c):
         d["articles"] += r["total"] or 0
         for k in ("last_ok", "latest"):
             d[k] = max(d[k], r[k] or 0)
-        if r["language"] not in d["languages"]:
-            d["languages"].append(r["language"])
+        for lang in r["languages"]:
+            if lang not in d["languages"]:
+                d["languages"].append(lang)
     for d in data.values():
         d["needs_sources"] = d["active"] < 2 or d["latest"] < now() - 86400
     return dict(countries=data, sources=rows, categories=CATS, languages=LANG)
